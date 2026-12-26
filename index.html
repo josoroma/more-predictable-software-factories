@@ -185,6 +185,9 @@ button, select, input { font: inherit; }
   background: var(--primary); color: var(--primary-foreground);
   display: grid; place-items: center; font-size: 0.8rem;
 }
+/* A page may show its author's wordmark in place of the sign: an <img class="brand-logo"> with a
+   data: address. */
+.brand-logo { display: block; flex: none; height: 1.05rem; width: auto; }
 .here {
   flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   color: var(--quiet); font: 0.72rem/1.7 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase;
@@ -545,6 +548,7 @@ html.reveal-on [data-reveal] .svg-grow-x { transition: transform 900ms var(--eas
      its sign and its aria-label. */
   .brand { min-width: 0; }
   .brand-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .brand-logo { height: 0.9rem; }
   .toggle-word { display: none; }
   .lang-switch .seg-btn { padding: 0 0.6rem; }
   .main { padding: 1.25rem 1rem 3rem; }
@@ -585,7 +589,7 @@ html.reveal-on [data-reveal] .svg-grow-x { transition: transform 900ms var(--eas
 </svg>
 
 <header class="header">
-  <a class="brand" href="#main"><span class="brand-mark" aria-hidden="true">◆</span><span class="brand-name"><span data-lang="en">Software factories</span><span data-lang="es" lang="es">Fábricas de software</span></span></a>
+  <a class="brand" href="#main"><img class="brand-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjE2IDIyIDk2NCAxNTYiPjxnIHRyYW5zZm9ybT0ic2NhbGUoNSkiIGZpbGwtcnVsZT0iZXZlbm9kZCI+PGcgZmlsbD0iI2M5MmI2MCI+PHBhdGggZD0iTTI2LjggNS44QzI2LjggNS4zIDI2LjQgNS4xIDI1LjkgNS4zQzIyLjMgNi41IDIwLjggOS4xIDIwLjggMTIuOFYyMS4yQzIwLjggMjYuMyAxNy44IDI5LjEgMTIuOCAyOS4xSDkuMUM2LjIgMjkuMSA0LjMgMzEuMCA0LjEgMzMuN0M0LjEgMzQuMCA0LjMgMzQuMiA0LjcgMzQuMkgxMi45QzIxLjYgMzQuMiAyNi44IDI5LjIgMjYuOCAyMS4xWiIvPjxwYXRoIGQ9Ik00MC40IDEyLjVDMzMuOSAxMi41IDI5LjMgMTcuMiAyOS4zIDIzLjVDMjkuMyAyOS44IDMzLjkgMzQuNSA0MC40IDM0LjVDNDYuOSAzNC41IDUxLjUgMjkuOCA1MS41IDIzLjVDNTEuNSAxNy4yIDQ2LjkgMTIuNSA0MC40IDEyLjVaTTQwLjQgMTguMEM0My42IDE4LjAgNDUuOSAyMC4zIDQ1LjkgMjMuNUM0NS45IDI2LjcgNDMuNiAyOS4wIDQwLjQgMjkuMEMzNy4yIDI5LjAgMzQuOSAyNi43IDM0LjkgMjMuNUMzNC45IDIwLjMgMzcuMiAxOC4wIDQwLjQgMTguMFoiLz48cGF0aCBkPSJNNjguMCAxNC40QzY1LjggMTMuMSA2My42IDEyLjUgNjEuMCAxMi41QzU1LjkgMTIuNSA1Mi40IDE1LjIgNTIuNCAxOS4zQzUyLjQgMjMuMiA1NS4zIDI0LjcgNTkuNCAyNS43TDYxLjQgMjYuMkM2My4xIDI2LjYgNjMuOCAyNy4xIDYzLjggMjcuOUM2My44IDI4LjkgNjIuOCAyOS41IDYxLjEgMjkuNUM1OC41IDI5LjUgNTYuMCAyOC41IDUzLjggMjYuOUM1My41IDI2LjcgNTMuMiAyNi44IDUzLjAgMjcuMUw1MS4xIDMwLjRDNTAuOSAzMC43IDUxLjAgMzEuMCA1MS4zIDMxLjJDNTQuMCAzMy40IDU3LjUgMzQuNSA2MS4wIDM0LjVDNjYuMyAzNC41IDY5LjcgMzEuOCA2OS43IDI3LjVDNjkuNyAyMy43IDY3LjAgMjIuMSA2Mi44IDIxLjFMNjAuNiAyMC42QzU4LjkgMjAuMiA1OC4yIDE5LjcgNTguMiAxOC45QzU4LjIgMTguMCA1OS4yIDE3LjUgNjAuOCAxNy41QzYyLjcgMTcuNSA2NC40IDE4LjAgNjYuMiAxOS4wQzY2LjUgMTkuMiA2Ni44IDE5LjEgNjcuMCAxOC44TDY4LjIgMTUuMUM2OC40IDE0LjggNjguMyAxNC42IDY4LjAgMTQuNFoiLz48cGF0aCBkPSJNODEuOCAxMi41Qzc1LjMgMTIuNSA3MC43IDE3LjIgNzAuNyAyMy41QzcwLjcgMjkuOCA3NS4zIDM0LjUgODEuOCAzNC41Qzg4LjMgMzQuNSA5Mi45IDI5LjggOTIuOSAyMy41QzkyLjkgMTcuMiA4OC4zIDEyLjUgODEuOCAxMi41Wk04MS44IDE4LjBDODUuMCAxOC4wIDg3LjMgMjAuMyA4Ny4zIDIzLjVDODcuMyAyNi43IDg1LjAgMjkuMCA4MS44IDI5LjBDNzguNiAyOS4wIDc2LjMgMjYuNyA3Ni4zIDIzLjVDNzYuMyAyMC4zIDc4LjYgMTguMCA4MS44IDE4LjBaIi8+PHBhdGggZD0iTTEwMC4yIDMzLjRWMjMuNUMxMDAuMiAyMC4zIDEwMi4xIDE4LjQgMTA1LjQgMTguNEgxMDcuNEMxMDcuNyAxOC40IDEwNy45IDE4LjIgMTA3LjkgMTcuOVYxMy40QzEwNy45IDEzLjEgMTA3LjcgMTIuOSAxMDcuNCAxMi45SDEwNS4xQzk4LjUgMTIuOSA5NC41IDE2LjkgOTQuNSAyMy40VjMzLjRDOTQuNSAzMy44IDk0LjcgMzQuMCA5NS4xIDM0LjBIOTkuNkMxMDAuMCAzNC4wIDEwMC4yIDMzLjggMTAwLjIgMzMuNFoiLz48cGF0aCBkPSJNMTE5LjQgMTIuNUMxMTIuOSAxMi41IDEwOC4zIDE3LjIgMTA4LjMgMjMuNUMxMDguMyAyOS44IDExMi45IDM0LjUgMTE5LjQgMzQuNUMxMjUuOSAzNC41IDEzMC41IDI5LjggMTMwLjUgMjMuNUMxMzAuNSAxNy4yIDEyNS45IDEyLjUgMTE5LjQgMTIuNVpNMTE5LjQgMTguMEMxMjIuNiAxOC4wIDEyNC45IDIwLjMgMTI0LjkgMjMuNUMxMjQuOSAyNi43IDEyMi42IDI5LjAgMTE5LjQgMjkuMEMxMTYuMiAyOS4wIDExMy45IDI2LjcgMTEzLjkgMjMuNUMxMTMuOSAyMC4zIDExNi4yIDE4LjAgMTE5LjQgMTguMFoiLz48cGF0aCBkPSJNMTMzLjAgMzMuNFYyMi45QzEzMy4wIDE2LjcgMTM3LjAgMTIuNSAxNDIuOCAxMi41QzE0Ni4xIDEyLjUgMTQ4LjYgMTMuOCAxNTAuNCAxNS45QzE1Mi4yIDEzLjggMTU0LjcgMTIuNSAxNTguMCAxMi41QzE2My44IDEyLjUgMTY3LjggMTYuNyAxNjcuOCAyMi45VjMzLjRDMTY3LjggMzMuOCAxNjcuNiAzNC4wIDE2Ny4yIDM0LjBIMTYyLjdDMTYyLjMgMzQuMCAxNjIuMSAzMy44IDE2Mi4xIDMzLjRWMjMuMEMxNjIuMSAxOS44IDE2MC42IDE4LjAgMTU4LjAgMTguMEMxNTUuNCAxOC4wIDE1My4zIDE5LjggMTUzLjMgMjMuMFYzMy40QzE1My4zIDMzLjggMTUzLjEgMzQuMCAxNTIuNyAzNC4wSDE0OC4yQzE0Ny44IDM0LjAgMTQ3LjYgMzMuOCAxNDcuNiAzMy40VjIzLjBDMTQ3LjYgMTkuOCAxNDUuNCAxOC4wIDE0Mi44IDE4LjBDMTQwLjIgMTguMCAxMzguNyAxOS44IDEzOC43IDIzLjBWMzMuNEMxMzguNyAzMy44IDEzOC41IDM0LjAgMTM4LjEgMzQuMEgxMzMuNkMxMzMuMiAzNC4wIDEzMy4wIDMzLjggMTMzLjAgMzMuNFoiLz48L2c+PHBhdGggZmlsbD0iIzA4N2ZhOSIgZD0iTTE4My42IDExLjdDMTc2LjggMTEuNyAxNzEuOSAxNi41IDE3MS45IDIzLjFDMTcxLjkgMjkuNiAxNzYuOCAzNC4wIDE4My42IDM0LjBIMTk0LjZDMTk1LjAgMzQuMCAxOTUuMiAzMy44IDE5NS4yIDMzLjRWMjMuMUMxOTUuMiAxNi41IDE5MC4zIDExLjcgMTgzLjYgMTEuN1pNMTgzLjYgMTcuM0MxODcuMSAxNy4zIDE4OS41IDE5LjcgMTg5LjUgMjMuMVYyOC41SDE4My42QzE4MC4xIDI4LjUgMTc3LjYgMjYuMyAxNzcuNiAyMy4xQzE3Ny42IDE5LjcgMTgwLjEgMTcuMyAxODMuNiAxNy4zWiIvPjwvZz48L3N2Zz4=" alt="Josoroma" width="99" height="16"><span class="brand-name"><span data-lang="en">Software factories</span><span data-lang="es" lang="es">Fábricas de software</span></span></a>
   <span class="here" id="here" aria-hidden="true"></span>
   <div class="header-tools">
     <!-- One button for each language of the page. A page in one language never shows them. -->
@@ -607,7 +611,7 @@ html.reveal-on [data-reveal] .svg-grow-x { transition: transform 900ms var(--eas
   <div class="hero">
     <p class="eyebrow">Software factories · Claude Code · OpenSpec</p>
     <h1>Software factories, and how far rules can make an agent predictable</h1>
-    <p class="lead">A software factory is many agent loops, each inside a harness, with a queue of work in front and a review gate behind. This page explains the idea, shows which parts of Claude Code advise and which enforce, and how OpenSpec and OhMyOrch turn a backlog into checked changes. The model stays unpredictable. The process around it does not have to.</p>
+    <p class="lead">A software factory is many agent loops, each inside a harness, with a queue of work in front and a review gate behind. This page explains the idea, shows which parts of Claude Code advise and which enforce, and how OpenSpec and <a href="https://josoroma.github.io/OhMyOrch/docs/OhMyOrch.html" rel="noopener noreferrer">OhMyOrch</a> turn a backlog into checked changes. The model stays unpredictable. The process around it does not have to.</p>
   </div>
 
   <nav class="toc" aria-labelledby="toc-title">
@@ -635,8 +639,8 @@ html.reveal-on [data-reveal] .svg-grow-x { transition: transform 900ms var(--eas
     <p class="section-lead">A software factory is a process, not a tool. Its parts can be made predictable. The model in the middle cannot.</p>
 
     <blockquote class="quote">
-      <p>“A software factory is harnessing loops at scale.”</p>
-      <footer>Addy Osmani, <a href="https://addyosmani.com/blog/software-factories/" rel="noopener noreferrer">“Software Factories, Light and Dark”</a>, 2026-07-20.</footer>
+      <p>"A software factory is harnessing loops at scale."</p>
+      <footer>Addy Osmani, <a href="https://addyosmani.com/blog/software-factories/" rel="noopener noreferrer">"Software Factories, Light and Dark"</a>.</footer>
     </blockquote>
 
     <ul class="list">
@@ -669,8 +673,8 @@ html.reveal-on [data-reveal] .svg-grow-x { transition: transform 900ms var(--eas
     </div>
 
     <div class="callout callout-warn">
-      <p class="callout-title">What “deterministic” can honestly mean</p>
-      <p>The evidence supports “more predictable”, not “deterministic”. No controlled study was found. A process can be deterministic: a script that reads files gives the same answer each time. What the agent writes between two gates is not. <a href="#limits">What stays uncertain</a> lists the gaps.</p>
+      <p class="callout-title">What "deterministic" can honestly mean</p>
+      <p>The evidence supports "more predictable", not "deterministic". No controlled study was found. A process can be deterministic: a script that reads files gives the same answer each time. What the agent writes between two gates is not. <a href="#limits">What stays uncertain</a> lists the gaps.</p>
     </div>
   </section>
 
@@ -792,7 +796,7 @@ html.reveal-on [data-reveal] .svg-grow-x { transition: transform 900ms var(--eas
       <figcaption class="fig-foot"><span>Only station 3 is a model. Stations 1 and 5 are people, and station 4 is code. A factory is the whole ring, not the agent.</span></figcaption>
     </figure>
 
-    <p>Three more ideas of the same post, in this page's words:</p>
+    <p>Three more ideas:</p>
     <dl class="terms">
       <dt>Inner and outer loop</dt><dd>The inner loop is the agent's own work. The outer loop is the person who decides what to build, verifies, approves and owns the result.</dd>
       <dt>Back pressure</dt><dd>A loop gets only as much freedom as its result can be checked cheaply and reliably. Where checking is slow or easy to fool, the loop has to slow down.</dd>
@@ -802,10 +806,10 @@ html.reveal-on [data-reveal] .svg-grow-x { transition: transform 900ms var(--eas
     <h3>The word is old, and people use it for different things</h3>
     <div class="table-wrap">
       <table>
-        <caption>Who used “software factory”, and for what.</caption>
+        <caption>Who used "software factory", and for what.</caption>
         <thead><tr><th scope="col">When</th><th scope="col">Who</th><th scope="col">What they meant</th></tr></thead>
         <tbody>
-          <tr><th scope="row">1968</th><td>Bob Bemer</td><td>Coined the term for an organized, tool-supported way to produce programs. The title of his paper differs between sources: <span class="badge badge-warn">not confirmed</span></td></tr>
+          <tr><th scope="row">1968</th><td>Bob Bemer</td><td>Proposed that General Electric build a "software factory": standard tools, and a programming environment that a computer runs and controls. His paper is "The Economics of Program Production", written for the IFIP Congress of 1968.</td></tr>
           <tr><th scope="row">1969</th><td>Hitachi</td><td>Opened its Software Works. Michael Cusumano later described the Japanese factories.</td></tr>
           <tr><th scope="row">2004</th><td>Microsoft</td><td>Reused the name for product lines built from models and templates.</td></tr>
           <tr><th scope="row">2026-01-23</th><td>Dan Shapiro</td><td>Levels 0 to 5 of AI coding, with the software factory at the top</td></tr>
@@ -919,7 +923,7 @@ html.reveal-on [data-reveal] .svg-grow-x { transition: transform 900ms var(--eas
           <tr><td class="num"><strong>+59%</strong></td><td>more workflow runs a day than a year before, on average</td><td rowspan="3">CircleCI, 2026 State of Software Delivery, 2026-02-18: its own customers, 28,738,317 workflows in September 2025</td></tr>
           <tr><td class="num"><strong>70.8%</strong></td><td>of workflows on main branches succeed. These are runs of CI, not deployments</td></tr>
           <tr><td class="num"><strong>+4% / +97%</strong></td><td>more throughput for the median team, and for the top 5% of teams. On main branches the median fell by 7%</td></tr>
-          <tr><td class="num"><strong>+51.3%</strong></td><td>larger pull requests</td><td rowspan="2">Faros, “The Acceleration Whiplash”, April 2026: 22,000 developers in 4,000 teams. Its follow-up of 2026-09-18 gives +71.8% and +76.3%</td></tr>
+          <tr><td class="num"><strong>+51.3%</strong></td><td>larger pull requests</td><td rowspan="2">Faros, "The Acceleration Whiplash", April 2026: 22,000 developers in 4,000 teams. Its follow-up of 2026-09-18 gives +71.8% and +76.3%</td></tr>
           <tr><td class="num"><strong>+31.3%</strong></td><td>more pull requests merged with no review. The unit is pull requests, not code in production</td></tr>
         </tbody>
       </table>
@@ -979,11 +983,11 @@ html.reveal-on [data-reveal] .svg-grow-x { transition: transform 900ms var(--eas
           <span><span class="swatch" style="background: var(--sig-agent)"></span>Expected in a year</span>
         </div>
       </div>
-      <figcaption class="fig-foot"><span>Stage 5 is the only stage that grows much: from 5% to 34%. These are what people expect of their own team, not what happened. The survey's question used the words “dark factories”.</span></figcaption>
+      <figcaption class="fig-foot"><span>Stage 5 is the only stage that grows much: from 5% to 34%. These are what people expect of their own team, not what happened. The survey's question used the words "dark factories".</span></figcaption>
     </figure>
 
     <h3>Three numbers from the slides, read against the report</h3>
-    <p>The talk “Who verifies the software factory?”, by Manish Kapur of Sonar and Addy Osmani, shows some of these figures with shorter labels. The report says this:</p>
+    <p>The talk "Who verifies the software factory?", by Manish Kapur of Sonar and Addy Osmani, shows some of these figures with shorter labels. The report says this:</p>
     <ul class="list">
       <li><strong>85%</strong> is 28 + 52 + 5: respondents whose team uses approved agents, stages 3 to 5. They are people, not organizations.</li>
       <li><strong>95%</strong> is 13 + 48 + 34: the same three stages, expected in a year. This page computed the sum from the report's figure.</li>
@@ -998,7 +1002,7 @@ html.reveal-on [data-reveal] .svg-grow-x { transition: transform 900ms var(--eas
 
     <div class="table-wrap">
       <table>
-        <caption>The two kinds, as Sonar's blog of 2026-11-10 defines them. The rows about Claude Code are this page's own.</caption>
+        <caption>The two kinds, as Sonar defines them. The rows about Claude Code are this page's own.</caption>
         <thead><tr><th scope="col">Question</th><th scope="col"><span class="kind kind-gate"><svg aria-hidden="true"><use href="#g-gate"/></svg>check</span> Deterministic</th><th scope="col"><span class="kind kind-agent"><svg aria-hidden="true"><use href="#g-agent"/></svg>agent</span> Agentic</th></tr></thead>
         <tbody>
           <tr><th scope="row">What decides?</th><td>Code with fixed rules</td><td>A model that reasons about the change in its context</td></tr>
@@ -1011,7 +1015,7 @@ html.reveal-on [data-reveal] .svg-grow-x { transition: transform 900ms var(--eas
     </div>
 
     <ul class="list">
-      <li>The same blog reports that a model used as a judge changes 7 to 17% of its verdicts when it is asked again. It cites a paper for this. The paper was <span class="badge badge-warn">not read</span> for this page.</li>
+      <li>Sonar reports that a model used as a judge changes 7 to 17% of its verdicts when it is asked again. It cites a paper for this. The paper was <span class="badge badge-warn">not read</span> for this page.</li>
       <li>A slide of the talk lists examples of each kind and says that autonomy is earned. Those are the slide's words. No public text was found that confirms them.</li>
     </ul>
 
@@ -1166,7 +1170,7 @@ html.reveal-on [data-reveal] .svg-grow-x { transition: transform 900ms var(--eas
     <h2>OpenSpec: the plan as files</h2>
     <p class="section-lead">OpenSpec keeps what the software must do in Markdown files beside the code, and each change in a folder of its own. The agent reads files, not a memory of the conversation.</p>
 
-    <p>OpenSpec is a tool of Fission AI Inc under the MIT license. Its release 2.4.2 dates from 2026-12-21. Since 2.0.0 of 2026-11-11 it ships as skills: <code>/openspec-propose</code>, <code>/openspec-apply-change</code>, <code>/openspec-verify-change</code> and <code>/openspec-archive-change</code>. The <code>/opsx:*</code> commands of 1.x are gone there. The steps and the folders are the same in both. OhMyOrch 0.1.0 bundles seven <code>opsx-*</code> skills of its own.</p>
+    <p>OpenSpec is a tool of Fission AI Inc under the MIT license. It ships as skills: <code>/openspec-propose</code>, <code>/openspec-apply-change</code>, <code>/openspec-verify-change</code> and <code>/openspec-archive-change</code>. Its older <code>/opsx:*</code> commands are gone. The steps and the folders stayed the same. <a href="https://josoroma.github.io/OhMyOrch/docs/OhMyOrch.html" rel="noopener noreferrer">OhMyOrch</a> 0.1.0 bundles seven <code>opsx-*</code> skills of its own.</p>
 
     <div class="cols">
       <div>
@@ -1203,7 +1207,7 @@ that is older than one hour.
       </div>
     </div>
 
-    <p>The format is strict enough for code to read. A requirement starts with <code>### Requirement:</code> and holds SHALL or MUST. It has at least one <code>#### Scenario:</code> with a WHEN and a THEN. A task is a checkbox. A task can also name its check and what was seen, like “Check: the reset tests. Seen: 12 passed.”</p>
+    <p>The format is strict enough for code to read. A requirement starts with <code>### Requirement:</code> and holds SHALL or MUST. It has at least one <code>#### Scenario:</code> with a WHEN and a THEN. A task is a checkbox. A task can also name its check and what was seen, like "Check: the reset tests. Seen: 12 passed."</p>
 
     <figure class="fig" id="fig-lifecycle" data-noun="Step" data-reveal>
       <div class="fig-head">
@@ -1300,7 +1304,7 @@ that is older than one hour.
             <li><button type="button" class="part" data-pick="verify" aria-controls="life-d3"><span class="part-no">3</span><span class="part-name">Verify</span><span class="kind kind-agent">agent</span></button>
               <div class="part-detail" id="life-d3"><p>A model compares the code with the change. Is everything there? Does it do what the scenarios say? Does it fit the design? It reports, and changes nothing.</p><p>Verify is advice. The check by code is <code>openspec validate --strict</code>, and that one tests the format, not the truth.</p></div></li>
             <li><button type="button" class="part" data-pick="archive" aria-controls="life-d4"><span class="part-no">4</span><span class="part-name">Archive</span><span class="kind kind-gate">check</span></button>
-              <div class="part-detail" id="life-d4"><p><code>openspec archive</code> is code, not a model. It validates the change, merges its deltas into the lasting specs, and moves the folder to <code>changes/archive/</code> under the date.</p><p>By itself the command warns about open tasks and goes on. With OhMyOrch, a hook refuses it.</p></div></li>
+              <div class="part-detail" id="life-d4"><p><code>openspec archive</code> is code, not a model. It validates the change, merges its deltas into the lasting specs, and moves the folder to <code>changes/archive/</code> under the date.</p><p>By itself the command warns about open tasks and goes on. With <a href="https://josoroma.github.io/OhMyOrch/docs/OhMyOrch.html" rel="noopener noreferrer">OhMyOrch</a>, a hook refuses it.</p></div></li>
           </ol>
         </div>
       </div>
@@ -1330,10 +1334,10 @@ that is older than one hour.
 
   <!-- ===================================================================== 8 -->
   <section id="ohmyorch">
-    <h2>OhMyOrch: the next step comes from files</h2>
-    <p class="section-lead">OhMyOrch is a plugin for Claude Code. It delivers each story of <code>SPECS.md</code> as one OpenSpec change. It never asks the conversation what to do next.</p>
+    <h2><a href="https://josoroma.github.io/OhMyOrch/docs/OhMyOrch.html" rel="noopener noreferrer">OhMyOrch</a>: the next step comes from files</h2>
+    <p class="section-lead"><a href="https://josoroma.github.io/OhMyOrch/docs/OhMyOrch.html" rel="noopener noreferrer">OhMyOrch</a> is a plugin for Claude Code. It delivers each story of <a href="https://github.com/josoroma/OhMyOrch/blob/main/docs/SPECS-EXAMPLE/SPECS.md" rel="noopener noreferrer"><code>SPECS.md</code></a> as one OpenSpec change. It never asks the conversation what to do next.</p>
 
-    <p>One command, <code>ohmyorch delivery next</code>, reads <code>SPECS.md</code> and the change folder and prints one of six actions: <code>complete</code>, <code>escalate</code>, <code>mark-done</code>, <code>propose</code>, <code>apply</code> or <code>verify</code>. On the same files it gives the same answer, in any session, after any break. This is the part of the factory that is deterministic in the strict sense. Set a state below and see which rule decides.</p>
+    <p>One command, <code>ohmyorch delivery next</code>, reads <a href="https://github.com/josoroma/OhMyOrch/blob/main/docs/SPECS-EXAMPLE/SPECS.md" rel="noopener noreferrer"><code>SPECS.md</code></a> and the change folder and prints one of six actions: <code>complete</code>, <code>escalate</code>, <code>mark-done</code>, <code>propose</code>, <code>apply</code> or <code>verify</code>. On the same files it gives the same answer, in any session, after any break. This is the part of the factory that is deterministic in the strict sense. Set a state below and see which rule decides.</p>
 
     <figure class="fig" id="fig-next" data-reveal>
       <div class="fig-head">
@@ -1371,19 +1375,19 @@ that is older than one hour.
         </ol>
         <p class="decide-out needs-js" data-decide-out aria-live="polite"></p>
       </form>
-      <figcaption class="fig-foot"><span>The rules are tested from the top, and the first that fits decides. OhMyOrch lists nine rules. Its rule 4 has two outcomes, shown here as lines 4 and 5.</span></figcaption>
+      <figcaption class="fig-foot"><span>The rules are tested from the top, and the first that fits decides. <a href="https://josoroma.github.io/OhMyOrch/docs/OhMyOrch.html" rel="noopener noreferrer">OhMyOrch</a> lists nine rules. Its rule 4 has two outcomes, shown here as lines 4 and 5.</span></figcaption>
     </figure>
 
     <h3>What code refuses, and when the loop may stop</h3>
     <div class="cols">
       <div class="table-wrap">
         <table>
-          <caption>Guards of OhMyOrch. Each is a hook that runs a command</caption>
+          <caption>Guards of <a href="https://josoroma.github.io/OhMyOrch/docs/OhMyOrch.html" rel="noopener noreferrer">OhMyOrch</a>. Each is a hook that runs a command</caption>
           <thead><tr><th scope="col">Guard</th><th scope="col">What it refuses</th></tr></thead>
           <tbody>
             <tr><th scope="row"><code>guard-archive.sh</code></th><td><code>openspec archive</code> while <code>tasks.md</code> has a task that is not ticked. The command has to stand alone and name the change.</td></tr>
             <tr><th scope="row"><code>guard-story-done.sh</code></th><td><code>Status: DONE</code> for a story whose change is still active.</td></tr>
-            <tr><th scope="row"><code>guard-context-preflight.sh</code></th><td>A new <code>PRD.md</code> or <code>SPECS.md</code> that was written without the current <code>CODEBASE.md</code>.</td></tr>
+            <tr><th scope="row"><code>guard-context-preflight.sh</code></th><td>A new <code>PRD.md</code> or <a href="https://github.com/josoroma/OhMyOrch/blob/main/docs/SPECS-EXAMPLE/SPECS.md" rel="noopener noreferrer"><code>SPECS.md</code></a> that was written without the current <code>CODEBASE.md</code>.</td></tr>
           </tbody>
         </table>
       </div>
@@ -1394,7 +1398,7 @@ that is older than one hour.
           <tbody>
             <tr><th scope="row">Work remains</th><td>Refused</td><td><span class="badge">ACTIVE</span></td></tr>
             <tr><th scope="row">The next action is <code>escalate</code>, or a person is needed</th><td>Allowed</td><td><span class="badge badge-warn">BLOCKED</span> with the reason</td></tr>
-            <tr><th scope="row">Nothing changed across 3 refused stops</th><td>The 4th is allowed</td><td><span class="badge badge-warn">BLOCKED</span> “no progress”</td></tr>
+            <tr><th scope="row">Nothing changed across 3 refused stops</th><td>The 4th is allowed</td><td><span class="badge badge-warn">BLOCKED</span> "no progress"</td></tr>
             <tr><th scope="row">Every story is DONE</th><td>Allowed</td><td><span class="badge badge-success">COMPLETE</span></td></tr>
             <tr><th scope="row">A person runs <code>delivery stop</code></th><td>Allowed</td><td><span class="badge badge-danger">STOPPED</span></td></tr>
           </tbody>
@@ -1417,9 +1421,9 @@ that is older than one hour.
   <!-- ===================================================================== 9 -->
   <section id="story">
     <h2>A story: five parts that leave less to guess</h2>
-    <p class="section-lead">A story in <code>SPECS.md</code> is what the agent builds against. Each of its five parts takes one decision away from the model and puts it into a file. Code checks four of the five.</p>
+    <p class="section-lead">A story in <a href="https://github.com/josoroma/OhMyOrch/blob/main/docs/SPECS-EXAMPLE/SPECS.md" rel="noopener noreferrer"><code>SPECS.md</code></a> is what the agent builds against. Each of its five parts takes one decision away from the model and puts it into a file. Code checks four of the five.</p>
 
-    <p>The examples are from a made-up story, “Reset a password by email”.</p>
+    <p>The examples are from a made-up story, "Reset a password by email".</p>
 
     <figure class="fig" id="fig-story" data-noun="Part" data-reveal>
       <div class="fig-head">
@@ -1506,15 +1510,15 @@ that is older than one hour.
           <p class="nav-status needs-js" data-status aria-live="polite">Choose a part to see what it fixes, and who checks it</p>
           <ol class="parts">
             <li><button type="button" class="part" data-pick="desc" aria-controls="st-d1"><span class="part-no">1</span><span class="part-name">Description</span></button>
-              <div class="part-detail" id="st-d1"><dl class="passport"><dt>Fixes</dt><dd>Who wants it, why, and which approved document it comes from.</dd><dt>Checked by</dt><dd>The validator of OhMyOrch fails a READY story that has no line <code>Source:</code>. The sentence itself needs a reader.</dd><dt>Removes</dt><dd>A requirement that the model made up, and work that serves no purpose of the story.</dd><dt>Example</dt><dd>“As a user I want to reset my password by email, so that I get back in without calling support.” So the agent builds no reset by text message.</dd></dl></div></li>
+              <div class="part-detail" id="st-d1"><dl class="passport"><dt>Fixes</dt><dd>Who wants it, why, and which approved document it comes from.</dd><dt>Checked by</dt><dd>The validator of <a href="https://josoroma.github.io/OhMyOrch/docs/OhMyOrch.html" rel="noopener noreferrer">OhMyOrch</a> fails a READY story that has no line <code>Source:</code>. The sentence itself needs a reader.</dd><dt>Removes</dt><dd>A requirement that the model made up, and work that serves no purpose of the story.</dd><dt>Example</dt><dd>"As a user I want to reset my password by email, so that I get back in without calling support." So the agent builds no reset by text message.</dd></dl></div></li>
             <li><button type="button" class="part" data-pick="criteria" aria-controls="st-d2"><span class="part-no">2</span><span class="part-name">Acceptance criteria</span></button>
-              <div class="part-detail" id="st-d2"><dl class="passport"><dt>Fixes</dt><dd>What done means, as cases that somebody can observe: a state, one event, an outcome.</dd><dt>Checked by</dt><dd>The validator fails a READY story that has no scenario with a Given, a When and a Then. In the change, <code>openspec validate --strict</code> checks the format of each scenario.</dd><dt>Removes</dt><dd>The model deciding for itself when it is finished.</dd><dt>Example</dt><dd>“Given a link that is two hours old, When the user opens it, Then the page refuses it.” The agent is not finished before somebody has seen that.</dd></dl></div></li>
+              <div class="part-detail" id="st-d2"><dl class="passport"><dt>Fixes</dt><dd>What done means, as cases that somebody can observe: a state, one event, an outcome.</dd><dt>Checked by</dt><dd>The validator fails a READY story that has no scenario with a Given, a When and a Then. In the change, <code>openspec validate --strict</code> checks the format of each scenario.</dd><dt>Removes</dt><dd>The model deciding for itself when it is finished.</dd><dt>Example</dt><dd>"Given a link that is two hours old, When the user opens it, Then the page refuses it." The agent is not finished before somebody has seen that.</dd></dl></div></li>
             <li><button type="button" class="part" data-pick="deps" aria-controls="st-d3"><span class="part-no">3</span><span class="part-name">Dependencies</span></button>
               <div class="part-detail" id="st-d3"><dl class="passport"><dt>Fixes</dt><dd>The order of the stories.</dd><dt>Checked by</dt><dd><code>delivery next</code>. A story with a dependency that is missing or not DONE gets <code>escalate</code>: line 3 of <a href="#fig-next">Fig. 06</a>.</dd><dt>Removes</dt><dd>Code that builds on something that does not exist yet.</dd><dt>Example</dt><dd>The story waits for the story that sends email. Until that one is DONE, the answer is <code>escalate</code>.</dd></dl></div></li>
             <li><button type="button" class="part" data-pick="tasks" aria-controls="st-d4"><span class="part-no">4</span><span class="part-name">Tasks</span></button>
-              <div class="part-detail" id="st-d4"><dl class="passport"><dt>Fixes</dt><dd>The steps, each small enough to check alone.</dd><dt>Checked by</dt><dd>The archive guard. It refuses <code>openspec archive</code> while a task is not ticked.</dd><dt>Removes</dt><dd>A step that is skipped, and state that is lost in a long session. The next session reads the boxes, not the conversation.</dd><dt>Example</dt><dd>“Add the table of reset links. Check: the migration test. Seen: 4 passed.”</dd></dl></div></li>
+              <div class="part-detail" id="st-d4"><dl class="passport"><dt>Fixes</dt><dd>The steps, each small enough to check alone.</dd><dt>Checked by</dt><dd>The archive guard. It refuses <code>openspec archive</code> while a task is not ticked.</dd><dt>Removes</dt><dd>A step that is skipped, and state that is lost in a long session. The next session reads the boxes, not the conversation.</dd><dt>Example</dt><dd>"Add the table of reset links. Check: the migration test. Seen: 4 passed."</dd></dl></div></li>
             <li><button type="button" class="part" data-pick="questions" aria-controls="st-d5"><span class="part-no">5</span><span class="part-name">Open questions</span></button>
-              <div class="part-detail" id="st-d5"><dl class="passport"><dt>Fixes</dt><dd>What nobody has decided yet.</dd><dt>Checked by</dt><dd>No code reads this part. The rule of the plugin is that missing behavior becomes NEEDS CLARIFICATION or BLOCKED, never an invented requirement. Such a story is not READY, so line 2 of <a href="#fig-next">Fig. 06</a> stops it.</dd><dt>Removes</dt><dd>The model choosing how the product behaves without saying so.</dd><dt>Example</dt><dd>“How long does a reset link stay valid?” While nobody has answered, the story is NEEDS CLARIFICATION. The agent does not pick one hour by itself.</dd></dl></div></li>
+              <div class="part-detail" id="st-d5"><dl class="passport"><dt>Fixes</dt><dd>What nobody has decided yet.</dd><dt>Checked by</dt><dd>No code reads this part. The rule of the plugin is that missing behavior becomes NEEDS CLARIFICATION or BLOCKED, never an invented requirement. Such a story is not READY, so line 2 of <a href="#fig-next">Fig. 06</a> stops it.</dd><dt>Removes</dt><dd>The model choosing how the product behaves without saying so.</dd><dt>Example</dt><dd>"How long does a reset link stay valid?" While nobody has answered, the story is NEEDS CLARIFICATION. The agent does not pick one hour by itself.</dd></dl></div></li>
           </ol>
         </div>
       </div>
@@ -1533,22 +1537,22 @@ that is older than one hour.
         <h3>A scenario is one transition, and a set of them is a sample</h3>
         <p>A scenario reads like one transition of a state machine: given a state, when one event arrives, then an outcome that somebody can observe. That is why a scenario can become a test.</p>
         <p>A set of scenarios is not the whole machine. It names some states and some events. Where no scenario names the pair, the model is free. So the exceptions belong in scenarios too. One scenario refuses a link that is two hours old. A second one accepts a link that is ten minutes old, so that nobody has to guess where the limit is.</p>
-        <p>A scenario can also be a task. The change then holds a task “Observe the scenario …” for every scenario, with what was seen. So the archive guard waits for the scenarios too. A tick is still a claim: see <a href="#limits">What stays uncertain</a>.</p>
+        <p>A scenario can also be a task. The change then holds a task "Observe the scenario …" for every scenario, with what was seen. So the archive guard waits for the scenarios too. A tick is still a claim: see <a href="#limits">What stays uncertain</a>.</p>
       </div>
       <div>
         <h3>Who answers an open question</h3>
-        <p>A story that says “None” under its open questions is not always a story that a person decided. An agent can be told to answer every open question itself, and to record its reasons. Then nobody who owns the product has confirmed the answers. So write down who answered each question, and what a person still has to confirm.</p>
+        <p>A story that says "None" under its open questions is not always a story that a person decided. An agent can be told to answer every open question itself, and to record its reasons. Then nobody who owns the product has confirmed the answers. So write down who answered each question, and what a person still has to confirm.</p>
         <p>Such an answer is weaker than the decision of a person, and stronger than a guess in code. A decision with a number and a reason can be found, doubted and changed. A guess in code looks like a fact, and its tests pass.</p>
       </div>
     </div>
 
     <h3>The same idea, as Robert C. Martin describes it</h3>
-    <p>Robert C. Martin has described this way of working in five short texts. This page says them in its own words.</p>
+    <p>Robert C. Martin has described this way of working:</p>
     <ul class="list">
       <li><strong>Checks in place of reading.</strong> He reads none of the code that his agents write. He surrounds them with unit tests, Gherkin tests, QA procedures, mutation tests and test coverage, and trusts what passes them all. Such checks need something to test against. The story supplies it.</li>
       <li><strong>Informal words, formal checks.</strong> He calls AI one more step up the ladder that led from binary to Python. The words may be informal now, but behavior still needs a formal statement that can be enforced, and he uses Gherkin for it. A story has both: a sentence for the purpose, and scenarios for the behavior.</li>
       <li><strong>Gherkin as a state machine.</strong> He reads Given, When and Then as the three parts of one transition, as above. He also writes that finite state machines are Turing complete, which they are not. The limit that matters in practice is the other one: scenarios are a sample.</li>
-      <li><strong>A workflow that never changes.</strong> He describes a harness for a group of agents whose steps, from stories to scenarios to code to hardened code, form one fixed state machine. In OhMyOrch that machine is <code>delivery next</code> of <a href="#fig-next">Fig. 06</a>. It reads the status and the dependencies of a story.</li>
+      <li><strong>A workflow that never changes.</strong> He describes a harness for a group of agents whose steps, from stories to scenarios to code to hardened code, form one fixed state machine. In <a href="https://josoroma.github.io/OhMyOrch/docs/OhMyOrch.html" rel="noopener noreferrer">OhMyOrch</a> that machine is <code>delivery next</code> of <a href="#fig-next">Fig. 06</a>. It reads the status and the dependencies of a story.</li>
       <li><strong>Too many constraints?</strong> Later he wrote that the models had improved so much that he may constrain them far too much. A story fixes what to build and in which order, not how to design the code. This page's own reading: the tasks are the part to loosen first, because the scenarios and the open questions hold intent that no model can know.</li>
     </ul>
   </section>
@@ -1556,7 +1560,7 @@ that is older than one hour.
   <!-- ===================================================================== 10 -->
   <section id="repo">
     <h2>The line in one repository</h2>
-    <p class="section-lead">How the parts fit together in one repository that uses Claude Code, OpenSpec and OhMyOrch: which file leads to which, who writes it, and what guards it.</p>
+    <p class="section-lead">How the parts fit together in one repository that uses Claude Code, OpenSpec and <a href="https://josoroma.github.io/OhMyOrch/docs/OhMyOrch.html" rel="noopener noreferrer">OhMyOrch</a>: which file leads to which, who writes it, and what guards it.</p>
 
     <figure class="fig" id="fig-chain" data-noun="Part" data-reveal>
       <div class="fig-head">
@@ -1637,9 +1641,9 @@ that is older than one hour.
             <li><button type="button" class="part" data-pick="source" aria-controls="chain-d1"><span class="part-no">1</span><span class="part-name">A decision</span></button>
               <div class="part-detail" id="chain-d1"><dl class="passport"><dt>What</dt><dd>An approved source, such as a decision of the product's owner.</dd><dt>Written by</dt><dd>A person.</dd><dt>Guard</dt><dd>A line in CLAUDE.md can say that a change of behavior never starts in the code alone. That line is advice.</dd></dl></div></li>
             <li><button type="button" class="part" data-pick="prd" aria-controls="chain-d2"><span class="part-no">2</span><span class="part-name">PRD.md</span></button>
-              <div class="part-detail" id="chain-d2"><dl class="passport"><dt>What</dt><dd>What the product must do, and why.</dd><dt>Written by</dt><dd><code>/ohmyorch:generate-prd</code>, from the source.</dd><dt>Guard</dt><dd>A validator of OhMyOrch checks its form. A hook refuses a new version without the current CODEBASE.md.</dd></dl></div></li>
+              <div class="part-detail" id="chain-d2"><dl class="passport"><dt>What</dt><dd>What the product must do, and why.</dd><dt>Written by</dt><dd><code>/ohmyorch:generate-prd</code>, from the source.</dd><dt>Guard</dt><dd>A validator of <a href="https://josoroma.github.io/OhMyOrch/docs/OhMyOrch.html" rel="noopener noreferrer">OhMyOrch</a> checks its form. A hook refuses a new version without the current CODEBASE.md.</dd></dl></div></li>
             <li><button type="button" class="part" data-pick="codebase" aria-controls="chain-d3"><span class="part-no">3</span><span class="part-name">CODEBASE.md</span></button>
-              <div class="part-detail" id="chain-d3"><dl class="passport"><dt>What</dt><dd>What the code is today. It never says what the product should do.</dd><dt>Written by</dt><dd><code>/ohmyorch:analyze-codebase</code>, only from what the repository shows.</dd><dt>Guard</dt><dd>It names the revision that it describes. PRD.md and SPECS.md record which analysis they used.</dd></dl></div></li>
+              <div class="part-detail" id="chain-d3"><dl class="passport"><dt>What</dt><dd>What the code is today. It never says what the product should do.</dd><dt>Written by</dt><dd><code>/ohmyorch:analyze-codebase</code>, only from what the repository shows.</dd><dt>Guard</dt><dd>It names the revision that it describes. PRD.md and <a href="https://github.com/josoroma/OhMyOrch/blob/main/docs/SPECS-EXAMPLE/SPECS.md" rel="noopener noreferrer">SPECS.md</a> record which analysis they used.</dd></dl></div></li>
             <li><button type="button" class="part" data-pick="specs" aria-controls="chain-d4"><span class="part-no">4</span><span class="part-name">SPECS.md</span></button>
               <div class="part-detail" id="chain-d4"><dl class="passport"><dt>What</dt><dd>The backlog: epics, stories, scenarios and tasks.</dd><dt>Written by</dt><dd><code>/ohmyorch:ingest-spec PRD.md</code>.</dd><dt>Guard</dt><dd>A hook refuses the status DONE while the story's change is active.</dd></dl></div></li>
             <li><button type="button" class="part" data-pick="change" aria-controls="chain-d5"><span class="part-no">5</span><span class="part-name">OpenSpec change</span></button>
@@ -1690,13 +1694,13 @@ that is older than one hour.
     <p class="section-lead">How to use Claude Code with OpenSpec so that as much as possible is decided by files and code, and as little as possible by the mood of one session.</p>
 
     <ol class="steps">
-      <li><strong>Start from a decision that a person made.</strong> Write it down before any code. With OhMyOrch it goes into <code>PRD.md</code>, and from there into <code>SPECS.md</code>.</li>
+      <li><strong>Start from a decision that a person made.</strong> Write it down before any code. With <a href="https://josoroma.github.io/OhMyOrch/docs/OhMyOrch.html" rel="noopener noreferrer">OhMyOrch</a> it goes into <code>PRD.md</code>, and from there into <a href="https://github.com/josoroma/OhMyOrch/blob/main/docs/SPECS-EXAMPLE/SPECS.md" rel="noopener noreferrer"><code>SPECS.md</code></a>.</li>
       <li><strong>Write each story as scenarios that can fail.</strong> Given, When, Then. A Then that nobody can observe is a wish, not a criterion.</li>
       <li><strong>Make one change for one story.</strong> Small enough for one loop, and for one person to review.</li>
       <li><strong>Plan as files before you build.</strong> Proposal, spec delta, tasks. Read the plan while it is cheap to change. Give each task the name of its check.</li>
       <li><strong>Let code choose the next step.</strong> <code>delivery next</code> reads the files. A new session, or a session after a long break, goes on at the same place.</li>
       <li><strong>Move every rule as far toward code as it goes.</strong> A formatter, a lint rule, a type, a test, a hook, a deny rule. Keep CLAUDE.md for what code cannot check, and keep it short.</li>
-      <li><strong>Ask for evidence, not for a claim.</strong> A task is done when its check ran and the output was seen. “Check: …. Seen: ….”</li>
+      <li><strong>Ask for evidence, not for a claim.</strong> A task is done when its check ran and the output was seen. "Check: …. Seen: …."</li>
       <li><strong>Guard the two moments that matter.</strong> No archive while a task is open. No DONE while a change is active.</li>
       <li><strong>Let somebody else judge.</strong> A reviewer agent that cannot write, then a person. The writer of a change is never its only judge.</li>
       <li><strong>Stop for a reason, and write it down.</strong> When a person is needed, the goal becomes BLOCKED with the reason. Never tick what was not done.</li>
@@ -1705,18 +1709,18 @@ that is older than one hour.
     </ol>
 
     <h3>What the people who build Claude Code say</h3>
-    <p>From two recorded conversations of 2026, in this page's words: an interview with Boris Cherny, and the Lex Fridman Podcast with Boris Cherny and Katelyn Lesse. For the podcast, this page does not say which of the two spoke.</p>
+    <p>From two recorded conversations of 2026, in this page's words: an interview with Boris Cherny, and the Lex Fridman Podcast with Boris Cherny and Katelyn Lesse. This page does not say who of them said what.</p>
     <div class="table-wrap">
       <table>
-        <caption>Times are those of the recordings</caption>
-        <thead><tr><th scope="col">What was said</th><th scope="col">Where</th><th scope="col">What it means for the method</th></tr></thead>
+        <caption>What they said, and what this page takes from it.</caption>
+        <thead><tr><th scope="col">What was said</th><th scope="col">What it means for the method</th></tr></thead>
         <tbody>
-          <tr><td>For current models, describe the task, the guardrails and the exit criteria. Do not dictate step one, two, three.</td><td>Boris Cherny, interview, 15:17</td><td>A scenario is an exit criterion. A hook is a guardrail. Neither says how to write the code.</td></tr>
-          <tr><td>With a new model, over 80% of Claude Code's system prompt was deleted. Scaffolding goes when the model no longer needs it.</td><td>Interview, 3:30, and podcast, 1:08:20</td><td>Review the harness with each model. Delete an instruction that the model follows anyway.</td></tr>
-          <tr><td>Reading every line is rarely needed, as long as the system holds the invariants you need and you can verify that it works.</td><td>Podcast, 1:14:30</td><td>Write the invariants down, and make them checkable.</td></tr>
-          <tr><td>Count the review comments you repeat, and write a lint rule for each kind.</td><td>Podcast, 1:53:49</td><td>Step 6 above.</td></tr>
-          <tr><td>The experience is at least 80% model. The harness is the rest.</td><td>Podcast, 2:07:02</td><td>A harness makes a good model safe to use. It does not make a weak one good.</td></tr>
-          <tr><td>They no longer plan with Claude, and plan mode has gone unused for a long time.</td><td>Podcast, 24:32 and 1:08:59</td><td>A counterpoint. See the next section.</td></tr>
+          <tr><td>For current models, describe the task, the guardrails and the exit criteria. Do not dictate step one, two, three.</td><td>A scenario is an exit criterion. A hook is a guardrail. Neither says how to write the code.</td></tr>
+          <tr><td>With a new model, over 80% of Claude Code's system prompt was deleted. Scaffolding goes when the model no longer needs it.</td><td>Review the harness with each model. Delete an instruction that the model follows anyway.</td></tr>
+          <tr><td>Reading every line is rarely needed, as long as the system holds the invariants you need and you can verify that it works.</td><td>Write the invariants down, and make them checkable.</td></tr>
+          <tr><td>Count the review comments you repeat, and write a lint rule for each kind.</td><td>Step 6 above.</td></tr>
+          <tr><td>The experience is at least 80% model. The harness is the rest.</td><td>A harness makes a good model safe to use. It does not make a weak one good.</td></tr>
+          <tr><td>They no longer plan with Claude, and plan mode has gone unused for a long time.</td><td>A counterpoint. See the next section.</td></tr>
         </tbody>
       </table>
     </div>
@@ -1733,7 +1737,7 @@ that is older than one hour.
         <ul class="list">
           <li><strong>The model is not deterministic.</strong> Two runs of one task give different code. The gates are the same. What passes between them is not.</li>
           <li><strong>A tick is a claim.</strong> The archive guard tests that every box is ticked, not that the work was done. That is why a task names its check, and why a person reads the change.</li>
-          <li><strong>Verify is advice.</strong> In OpenSpec and in OhMyOrch, verify is a model's report. <code>openspec validate --strict</code> is code, and it tests the format.</li>
+          <li><strong>Verify is advice.</strong> In OpenSpec and in <a href="https://josoroma.github.io/OhMyOrch/docs/OhMyOrch.html" rel="noopener noreferrer">OhMyOrch</a>, verify is a model's report. <code>openspec validate --strict</code> is code, and it tests the format.</li>
           <li><strong>A hook sees what it is set for.</strong> A guard for the tools Edit and Write does not see a file that a shell command writes. The docs say that rules for Bash are no security boundary.</li>
           <li><strong>Tests by the writer can be gamed.</strong> An agent that writes the code and its tests can make both agree. Eran Kahana of Stanford CodeX makes this point, and asks who is liable.</li>
           <li><strong>One person alone has less.</strong> A repository without a remote has no CI on a server, no branch protection and no second human reviewer.</li>
@@ -1742,12 +1746,12 @@ that is older than one hour.
       <div class="card">
         <h3>About the evidence</h3>
         <ul class="list">
-          <li><strong>“More predictable”, not “deterministic”.</strong> The Thoughtworks Radar moved OpenSpec from Assess in April 2026 to Trial in November 2026, on reports of more predictable output. That is experience of teams. No controlled study was found.</li>
+          <li><strong>"More predictable", not "deterministic".</strong> The Thoughtworks Radar moved OpenSpec from Assess in April 2026 to Trial in November 2026, on reports of more predictable output. That is experience of teams. No controlled study was found.</li>
           <li><strong>The surveys come from vendors.</strong> Sonar sells code checking, CircleCI sells CI, Faros sells engineering metrics. Their numbers are their customers' data or people's own answers.</li>
           <li><strong>Critics of specs first.</strong> Birgitta Böckeler (2025-10-15) and François Zaninotto (2025-11-12) warn of long documents to review, a false sense of control and a return of waterfall. Martin Fowler passes on a similar doubt of Kent Beck (2026-01-08).</li>
           <li><strong>The counterpoint from Claude Code's own team.</strong> One of them says in the podcast that they no longer plan with Claude. This page reads it so: it speaks against orders step by step, not against written criteria for done. That reading is this page's, not theirs.</li>
           <li><strong>Dark factories were abandoned too.</strong> Dex Horthy reports that he threw one away after some months, and Simon Willison doubts the trust and the cost.</li>
-          <li><strong>Not confirmed:</strong> the day of the talk (2026-10-13 or 2026-10-14), the slide's lists of examples, and what its “39%” counts.</li>
+          <li><strong>Not confirmed:</strong> the day of the talk (2026-10-13 or 2026-10-14), the slide's lists of examples, and what its "39%" counts.</li>
         </ul>
       </div>
     </div>
@@ -1767,12 +1771,10 @@ that is older than one hour.
       <dt>Change</dt><dd>In OpenSpec: a folder with the proposal, the spec delta and the tasks of one piece of work.</dd>
       <dt>Spec delta</dt><dd>The requirements that a change adds, modifies, removes or renames. The archive merges it into the lasting spec.</dd>
       <dt>Scenario</dt><dd>One case of a requirement, as Given, When, Then. Its Then can be observed, so it can fail.</dd>
-      <dt>Story</dt><dd>One entry of the backlog in <code>SPECS.md</code>, with its scenarios. One story is one change.</dd>
+      <dt>Story</dt><dd>One entry of the backlog in <a href="https://github.com/josoroma/OhMyOrch/blob/main/docs/SPECS-EXAMPLE/SPECS.md" rel="noopener noreferrer"><code>SPECS.md</code></a>, with its scenarios. One story is one change.</dd>
       <dt>Back pressure</dt><dd>The limit that checking puts on speed: a loop may run only as fast as its results can be checked.</dd>
     </dl>
   </section>
-
-  <footer class="footer">The diagrams take ideas of <a href="https://diagramdesign.dev/" rel="noopener noreferrer">Diagram Design</a> and <a href="https://github.com/tt-a1i/archify" rel="noopener noreferrer">Archify</a> · this page loads nothing from the network · written by an AI assistant, and not yet reviewed by a person</footer>
 </div>
 
 <div data-lang="es" lang="es" data-title="Fábricas de software con Claude Code y OpenSpec">
@@ -1780,7 +1782,7 @@ that is older than one hour.
   <div class="hero">
     <p class="eyebrow">Fábricas de software · Claude Code · OpenSpec</p>
     <h1>Fábricas de software, y hasta dónde las reglas pueden hacer predecible a un agente</h1>
-    <p class="lead">Una fábrica de software son muchos ciclos de agentes, cada uno dentro de un arnés, con una cola de trabajo delante y una puerta de revisión detrás. Esta página explica la idea, muestra qué partes de Claude Code aconsejan y cuáles obligan, y cómo OpenSpec y OhMyOrch convierten un backlog en cambios verificados. El modelo sigue siendo impredecible. El proceso que lo rodea no tiene por qué serlo.</p>
+    <p class="lead">Una fábrica de software son muchos ciclos de agentes, cada uno dentro de un arnés, con una cola de trabajo delante y una puerta de revisión detrás. Esta página explica la idea, muestra qué partes de Claude Code aconsejan y cuáles obligan, y cómo OpenSpec y <a href="https://josoroma.github.io/OhMyOrch/docs/OhMyOrch.html" rel="noopener noreferrer">OhMyOrch</a> convierten un backlog en cambios verificados. El modelo sigue siendo impredecible. El proceso que lo rodea no tiene por qué serlo.</p>
   </div>
 
   <nav class="toc" aria-labelledby="toc-title-es">
@@ -1808,8 +1810,8 @@ that is older than one hour.
     <p class="section-lead">Una fábrica de software es un proceso, no una herramienta. Sus partes se pueden hacer predecibles. El modelo que está en el medio, no.</p>
 
     <blockquote class="quote">
-      <p>“A software factory is harnessing loops at scale.”</p>
-      <footer>Addy Osmani, <a href="https://addyosmani.com/blog/software-factories/" rel="noopener noreferrer">“Software Factories, Light and Dark”</a>, 2026-07-20. En español: una fábrica de software es ponerles arnés a los ciclos, a gran escala.</footer>
+      <p>"A software factory is harnessing loops at scale."</p>
+      <footer>Addy Osmani, <a href="https://addyosmani.com/blog/software-factories/" rel="noopener noreferrer">"Software Factories, Light and Dark"</a>. En español: una fábrica de software es ponerles arnés a los ciclos, a gran escala.</footer>
     </blockquote>
 
     <ul class="list">
@@ -1842,8 +1844,8 @@ that is older than one hour.
     </div>
 
     <div class="callout callout-warn">
-      <p class="callout-title">Lo que “determinista” puede significar con honestidad</p>
-      <p>La evidencia respalda “más predecible”, no “determinista”. No se encontró ningún estudio controlado. Un proceso sí puede ser determinista: un script que lee archivos da la misma respuesta cada vez. Lo que el agente escribe entre dos puertas, no. <a href="#limits-es">Lo que sigue incierto</a> enumera los vacíos.</p>
+      <p class="callout-title">Lo que "determinista" puede significar con honestidad</p>
+      <p>La evidencia respalda "más predecible", no "determinista". No se encontró ningún estudio controlado. Un proceso sí puede ser determinista: un script que lee archivos da la misma respuesta cada vez. Lo que el agente escribe entre dos puertas, no. <a href="#limits-es">Lo que sigue incierto</a> enumera los vacíos.</p>
     </div>
   </section>
 
@@ -1965,7 +1967,7 @@ that is older than one hour.
       <figcaption class="fig-foot"><span>Solo la estación 3 es un modelo. Las estaciones 1 y 5 son personas, y la estación 4 es código. Una fábrica es el anillo entero, no el agente.</span></figcaption>
     </figure>
 
-    <p>Tres ideas más de la misma publicación, en palabras de esta página:</p>
+    <p>Tres ideas más:</p>
     <dl class="terms">
       <dt>Ciclo interno y externo (inner loop, outer loop)</dt><dd>El ciclo interno es el trabajo propio del agente. El ciclo externo es la persona que decide qué construir, verifica, aprueba y se hace responsable del resultado.</dd>
       <dt>Contrapresión (back pressure)</dt><dd>Un ciclo recibe tanta libertad como barato y confiable sea verificar su resultado. Donde verificar es lento o fácil de engañar, el ciclo tiene que ir más despacio.</dd>
@@ -1975,10 +1977,10 @@ that is older than one hour.
     <h3>La palabra es vieja, y la gente la usa para cosas distintas</h3>
     <div class="table-wrap">
       <table>
-        <caption>Quién usó “fábrica de software”, y para qué.</caption>
+        <caption>Quién usó "fábrica de software", y para qué.</caption>
         <thead><tr><th scope="col">Cuándo</th><th scope="col">Quién</th><th scope="col">Qué quería decir</th></tr></thead>
         <tbody>
-          <tr><th scope="row">1968</th><td>Bob Bemer</td><td>Acuñó el término para una forma organizada y apoyada en herramientas de producir programas. El título de su artículo difiere entre fuentes: <span class="badge badge-warn">sin confirmar</span></td></tr>
+          <tr><th scope="row">1968</th><td>Bob Bemer</td><td>Propuso que General Electric construyera una "fábrica de software": herramientas estándar, y un entorno de programación que una computadora ejecuta y controla. Su texto es "The Economics of Program Production", escrito para el Congreso de la IFIP de 1968.</td></tr>
           <tr><th scope="row">1969</th><td>Hitachi</td><td>Abrió su Software Works. Michael Cusumano describió después las fábricas japonesas.</td></tr>
           <tr><th scope="row">2004</th><td>Microsoft</td><td>Reutilizó el nombre para líneas de productos construidas a partir de modelos y plantillas.</td></tr>
           <tr><th scope="row">2026-01-23</th><td>Dan Shapiro</td><td>Niveles 0 a 5 de la programación con IA, con la fábrica de software en la cima</td></tr>
@@ -2092,7 +2094,7 @@ that is older than one hour.
           <tr><td class="num"><strong>+59%</strong></td><td>más ejecuciones de workflows al día que un año antes, en promedio</td><td rowspan="3">CircleCI, 2026 State of Software Delivery, 2026-02-18: sus propios clientes, 28 738 317 workflows en septiembre de 2025</td></tr>
           <tr><td class="num"><strong>70.8%</strong></td><td>de los workflows en ramas main tienen éxito. Son ejecuciones de CI, no despliegues</td></tr>
           <tr><td class="num"><strong>+4% / +97%</strong></td><td>más rendimiento para el equipo de la mediana, y para el 5% superior de los equipos. En ramas main la mediana bajó un 7%</td></tr>
-          <tr><td class="num"><strong>+51.3%</strong></td><td>pull requests más grandes</td><td rowspan="2">Faros, “The Acceleration Whiplash”, abril de 2026: 22 000 desarrolladores en 4000 equipos. Su seguimiento del 2026-09-18 da +71.8% y +76.3%</td></tr>
+          <tr><td class="num"><strong>+51.3%</strong></td><td>pull requests más grandes</td><td rowspan="2">Faros, "The Acceleration Whiplash", abril de 2026: 22 000 desarrolladores en 4000 equipos. Su seguimiento del 2026-09-18 da +71.8% y +76.3%</td></tr>
           <tr><td class="num"><strong>+31.3%</strong></td><td>más pull requests fusionados sin revisión. La unidad son pull requests, no código en producción</td></tr>
         </tbody>
       </table>
@@ -2152,11 +2154,11 @@ that is older than one hour.
           <span><span class="swatch" style="background: var(--sig-agent)"></span>Esperado en un año</span>
         </div>
       </div>
-      <figcaption class="fig-foot"><span>La etapa 5 es la única que crece mucho: del 5% al 34%. Es lo que las personas esperan de su propio equipo, no lo que ocurrió. La pregunta de la encuesta usó las palabras “dark factories”.</span></figcaption>
+      <figcaption class="fig-foot"><span>La etapa 5 es la única que crece mucho: del 5% al 34%. Es lo que las personas esperan de su propio equipo, no lo que ocurrió. La pregunta de la encuesta usó las palabras "dark factories".</span></figcaption>
     </figure>
 
     <h3>Tres números de las diapositivas, leídos contra el informe</h3>
-    <p>La charla “Who verifies the software factory?”, de Manish Kapur de Sonar y Addy Osmani, muestra algunas de estas cifras con etiquetas más cortas. El informe dice esto:</p>
+    <p>La charla "Who verifies the software factory?", de Manish Kapur de Sonar y Addy Osmani, muestra algunas de estas cifras con etiquetas más cortas. El informe dice esto:</p>
     <ul class="list">
       <li><strong>85%</strong> es 28 + 52 + 5: encuestados cuyo equipo usa agentes aprobados, etapas 3 a 5. Son personas, no organizaciones.</li>
       <li><strong>95%</strong> es 13 + 48 + 34: las mismas tres etapas, esperadas en un año. Esta página calculó la suma a partir de la figura del informe.</li>
@@ -2171,7 +2173,7 @@ that is older than one hour.
 
     <div class="table-wrap">
       <table>
-        <caption>Los dos tipos, como los define el blog de Sonar del 2026-11-10. Las filas sobre Claude Code son de esta página.</caption>
+        <caption>Los dos tipos, como los define Sonar. Las filas sobre Claude Code son de esta página.</caption>
         <thead><tr><th scope="col">Pregunta</th><th scope="col"><span class="kind kind-gate"><svg aria-hidden="true"><use href="#g-gate"/></svg>verificación</span> Determinista</th><th scope="col"><span class="kind kind-agent"><svg aria-hidden="true"><use href="#g-agent"/></svg>agente</span> Agéntica</th></tr></thead>
         <tbody>
           <tr><th scope="row">¿Qué decide?</th><td>Código con reglas fijas</td><td>Un modelo que razona sobre el cambio en su contexto</td></tr>
@@ -2184,7 +2186,7 @@ that is older than one hour.
     </div>
 
     <ul class="list">
-      <li>El mismo blog informa que un modelo usado como juez cambia del 7 al 17% de sus veredictos cuando se le pregunta otra vez. Cita un artículo para esto. Ese artículo <span class="badge badge-warn">no se leyó</span> para esta página.</li>
+      <li>Sonar informa que un modelo usado como juez cambia del 7 al 17% de sus veredictos cuando se le pregunta otra vez. Cita un estudio para esto. Ese estudio <span class="badge badge-warn">no se leyó</span> para esta página.</li>
       <li>Una diapositiva de la charla da ejemplos de cada tipo y dice que la autonomía se gana. Son las palabras de la diapositiva. No se encontró ningún texto público que las confirme.</li>
     </ul>
 
@@ -2339,7 +2341,7 @@ that is older than one hour.
     <h2>OpenSpec: el plan como archivos</h2>
     <p class="section-lead">OpenSpec guarda lo que el software debe hacer en archivos Markdown junto al código, y cada cambio en una carpeta propia. El agente lee archivos, no un recuerdo de la conversación.</p>
 
-    <p>OpenSpec es una herramienta de Fission AI Inc bajo la licencia MIT. Su versión 2.4.2 es del 2026-12-21. Desde la 2.0.0 del 2026-11-11 se distribuye como skills: <code>/openspec-propose</code>, <code>/openspec-apply-change</code>, <code>/openspec-verify-change</code> y <code>/openspec-archive-change</code>. Los comandos <code>/opsx:*</code> de la 1.x ya no están ahí. Los pasos y las carpetas son los mismos en ambas. OhMyOrch 0.1.0 trae siete skills <code>opsx-*</code> propias.</p>
+    <p>OpenSpec es una herramienta de Fission AI Inc bajo la licencia MIT. Se distribuye como skills: <code>/openspec-propose</code>, <code>/openspec-apply-change</code>, <code>/openspec-verify-change</code> y <code>/openspec-archive-change</code>. Sus comandos <code>/opsx:*</code> anteriores ya no están. Los pasos y las carpetas siguieron iguales. <a href="https://josoroma.github.io/OhMyOrch/docs/OhMyOrch.html" rel="noopener noreferrer">OhMyOrch</a> 0.1.0 trae siete skills <code>opsx-*</code> propias.</p>
 
     <div class="cols">
       <div>
@@ -2377,7 +2379,7 @@ restablecimiento de más de una hora.
       </div>
     </div>
 
-    <p>El formato es lo bastante estricto para que el código lo lea. Un requisito empieza con <code>### Requirement:</code> y contiene SHALL o MUST. Tiene al menos un <code>#### Scenario:</code> con un WHEN y un THEN. Una tarea es una casilla. Una tarea también puede nombrar su verificación y lo que se vio, como “Check: las pruebas de restablecimiento. Seen: 12 pasaron.”</p>
+    <p>El formato es lo bastante estricto para que el código lo lea. Un requisito empieza con <code>### Requirement:</code> y contiene SHALL o MUST. Tiene al menos un <code>#### Scenario:</code> con un WHEN y un THEN. Una tarea es una casilla. Una tarea también puede nombrar su verificación y lo que se vio, como "Check: las pruebas de restablecimiento. Seen: 12 pasaron."</p>
 
     <figure class="fig" id="fig-lifecycle-es" data-noun="Paso" data-reveal>
       <div class="fig-head">
@@ -2474,7 +2476,7 @@ restablecimiento de más de una hora.
             <li><button type="button" class="part" data-pick="verify" aria-controls="life-d3-es"><span class="part-no">3</span><span class="part-name">Verificar</span><span class="kind kind-agent">agente</span></button>
               <div class="part-detail" id="life-d3-es"><p>Un modelo compara el código con el cambio. ¿Está todo? ¿Hace lo que dicen los escenarios? ¿Encaja con el diseño? Informa, y no cambia nada.</p><p>Verificar es consejo. La verificación por código es <code>openspec validate --strict</code>, y esa prueba el formato, no la verdad.</p></div></li>
             <li><button type="button" class="part" data-pick="archive" aria-controls="life-d4-es"><span class="part-no">4</span><span class="part-name">Archivar</span><span class="kind kind-gate">verificación</span></button>
-              <div class="part-detail" id="life-d4-es"><p><code>openspec archive</code> es código, no un modelo. Valida el cambio, fusiona sus deltas en las especificaciones vigentes y mueve la carpeta a <code>changes/archive/</code> bajo la fecha.</p><p>Por sí solo, el comando avisa de las tareas abiertas y sigue. Con OhMyOrch, un hook lo rechaza.</p></div></li>
+              <div class="part-detail" id="life-d4-es"><p><code>openspec archive</code> es código, no un modelo. Valida el cambio, fusiona sus deltas en las especificaciones vigentes y mueve la carpeta a <code>changes/archive/</code> bajo la fecha.</p><p>Por sí solo, el comando avisa de las tareas abiertas y sigue. Con <a href="https://josoroma.github.io/OhMyOrch/docs/OhMyOrch.html" rel="noopener noreferrer">OhMyOrch</a>, un hook lo rechaza.</p></div></li>
           </ol>
         </div>
       </div>
@@ -2504,10 +2506,10 @@ restablecimiento de más de una hora.
 
   <!-- ===================================================================== 8 -->
   <section id="ohmyorch-es">
-    <h2>OhMyOrch: el siguiente paso sale de los archivos</h2>
-    <p class="section-lead">OhMyOrch es un plugin para Claude Code. Entrega cada historia de <code>SPECS.md</code> como un cambio de OpenSpec. Nunca le pregunta a la conversación qué hacer después.</p>
+    <h2><a href="https://josoroma.github.io/OhMyOrch/docs/OhMyOrch.html" rel="noopener noreferrer">OhMyOrch</a>: el siguiente paso sale de los archivos</h2>
+    <p class="section-lead"><a href="https://josoroma.github.io/OhMyOrch/docs/OhMyOrch.html" rel="noopener noreferrer">OhMyOrch</a> es un plugin para Claude Code. Entrega cada historia de <a href="https://github.com/josoroma/OhMyOrch/blob/main/docs/SPECS-EXAMPLE/SPECS.md" rel="noopener noreferrer"><code>SPECS.md</code></a> como un cambio de OpenSpec. Nunca le pregunta a la conversación qué hacer después.</p>
 
-    <p>Un comando, <code>ohmyorch delivery next</code>, lee <code>SPECS.md</code> y la carpeta del cambio e imprime una de seis acciones: <code>complete</code>, <code>escalate</code>, <code>mark-done</code>, <code>propose</code>, <code>apply</code> o <code>verify</code>. Con los mismos archivos da la misma respuesta, en cualquier sesión, después de cualquier pausa. Esta es la parte de la fábrica que es determinista en sentido estricto. Ponga un estado abajo y vea qué regla decide.</p>
+    <p>Un comando, <code>ohmyorch delivery next</code>, lee <a href="https://github.com/josoroma/OhMyOrch/blob/main/docs/SPECS-EXAMPLE/SPECS.md" rel="noopener noreferrer"><code>SPECS.md</code></a> y la carpeta del cambio e imprime una de seis acciones: <code>complete</code>, <code>escalate</code>, <code>mark-done</code>, <code>propose</code>, <code>apply</code> o <code>verify</code>. Con los mismos archivos da la misma respuesta, en cualquier sesión, después de cualquier pausa. Esta es la parte de la fábrica que es determinista en sentido estricto. Ponga un estado abajo y vea qué regla decide.</p>
 
     <figure class="fig" id="fig-next-es" data-reveal>
       <div class="fig-head">
@@ -2545,19 +2547,19 @@ restablecimiento de más de una hora.
         </ol>
         <p class="decide-out needs-js" data-decide-out aria-live="polite"></p>
       </form>
-      <figcaption class="fig-foot"><span>Las reglas se prueban desde arriba, y la primera que encaja decide. OhMyOrch enumera nueve reglas. Su regla 4 tiene dos resultados, que aquí son las líneas 4 y 5.</span></figcaption>
+      <figcaption class="fig-foot"><span>Las reglas se prueban desde arriba, y la primera que encaja decide. <a href="https://josoroma.github.io/OhMyOrch/docs/OhMyOrch.html" rel="noopener noreferrer">OhMyOrch</a> enumera nueve reglas. Su regla 4 tiene dos resultados, que aquí son las líneas 4 y 5.</span></figcaption>
     </figure>
 
     <h3>Lo que el código rechaza, y cuándo el ciclo puede detenerse</h3>
     <div class="cols">
       <div class="table-wrap">
         <table>
-          <caption>Guardianes de OhMyOrch. Cada uno es un hook que ejecuta un comando</caption>
+          <caption>Guardianes de <a href="https://josoroma.github.io/OhMyOrch/docs/OhMyOrch.html" rel="noopener noreferrer">OhMyOrch</a>. Cada uno es un hook que ejecuta un comando</caption>
           <thead><tr><th scope="col">Guardián</th><th scope="col">Lo que rechaza</th></tr></thead>
           <tbody>
             <tr><th scope="row"><code>guard-archive.sh</code></th><td><code>openspec archive</code> mientras <code>tasks.md</code> tenga una tarea sin marcar. El comando tiene que ir solo y nombrar el cambio.</td></tr>
             <tr><th scope="row"><code>guard-story-done.sh</code></th><td><code>Status: DONE</code> para una historia cuyo cambio sigue activo.</td></tr>
-            <tr><th scope="row"><code>guard-context-preflight.sh</code></th><td>Un <code>PRD.md</code> o <code>SPECS.md</code> nuevo que se escribió sin el <code>CODEBASE.md</code> actual.</td></tr>
+            <tr><th scope="row"><code>guard-context-preflight.sh</code></th><td>Un <code>PRD.md</code> o <a href="https://github.com/josoroma/OhMyOrch/blob/main/docs/SPECS-EXAMPLE/SPECS.md" rel="noopener noreferrer"><code>SPECS.md</code></a> nuevo que se escribió sin el <code>CODEBASE.md</code> actual.</td></tr>
           </tbody>
         </table>
       </div>
@@ -2568,7 +2570,7 @@ restablecimiento de más de una hora.
           <tbody>
             <tr><th scope="row">Queda trabajo</th><td>Rechazado</td><td><span class="badge">ACTIVE</span></td></tr>
             <tr><th scope="row">La siguiente acción es <code>escalate</code>, o hace falta una persona</th><td>Permitido</td><td><span class="badge badge-warn">BLOCKED</span> con la razón</td></tr>
-            <tr><th scope="row">Nada cambió en 3 detenciones rechazadas</th><td>Se permite la cuarta</td><td><span class="badge badge-warn">BLOCKED</span> “sin avance”</td></tr>
+            <tr><th scope="row">Nada cambió en 3 detenciones rechazadas</th><td>Se permite la cuarta</td><td><span class="badge badge-warn">BLOCKED</span> "sin avance"</td></tr>
             <tr><th scope="row">Todas las historias están DONE</th><td>Permitido</td><td><span class="badge badge-success">COMPLETE</span></td></tr>
             <tr><th scope="row">Una persona ejecuta <code>delivery stop</code></th><td>Permitido</td><td><span class="badge badge-danger">STOPPED</span></td></tr>
           </tbody>
@@ -2591,9 +2593,9 @@ restablecimiento de más de una hora.
   <!-- ===================================================================== 9 -->
   <section id="story-es">
     <h2>Una historia: cinco partes que dejan menos por suponer</h2>
-    <p class="section-lead">Una historia en <code>SPECS.md</code> es contra lo que el agente construye. Cada una de sus cinco partes le quita una decisión al modelo y la pone en un archivo. El código verifica cuatro de las cinco.</p>
+    <p class="section-lead">Una historia en <a href="https://github.com/josoroma/OhMyOrch/blob/main/docs/SPECS-EXAMPLE/SPECS.md" rel="noopener noreferrer"><code>SPECS.md</code></a> es contra lo que el agente construye. Cada una de sus cinco partes le quita una decisión al modelo y la pone en un archivo. El código verifica cuatro de las cinco.</p>
 
-    <p>Los ejemplos son de una historia inventada, “Restablecer una contraseña por correo”.</p>
+    <p>Los ejemplos son de una historia inventada, "Restablecer una contraseña por correo".</p>
 
     <figure class="fig" id="fig-story-es" data-noun="Parte" data-reveal>
       <div class="fig-head">
@@ -2680,15 +2682,15 @@ restablecimiento de más de una hora.
           <p class="nav-status needs-js" data-status aria-live="polite">Elija una parte para ver qué fija, y quién la verifica</p>
           <ol class="parts">
             <li><button type="button" class="part" data-pick="desc" aria-controls="st-d1-es"><span class="part-no">1</span><span class="part-name">Descripción</span></button>
-              <div class="part-detail" id="st-d1-es"><dl class="passport"><dt>Fija</dt><dd>Quién lo quiere, por qué, y de qué documento aprobado viene.</dd><dt>Lo verifica</dt><dd>El validador de OhMyOrch hace fallar una historia READY que no tiene una línea <code>Source:</code>. La oración misma necesita un lector.</dd><dt>Quita</dt><dd>Un requisito que el modelo inventó, y trabajo que no sirve a ningún propósito de la historia.</dd><dt>Ejemplo</dt><dd>“Como usuario quiero restablecer mi contraseña por correo, para volver a entrar sin llamar a soporte.” Así que el agente no construye un restablecimiento por mensaje de texto.</dd></dl></div></li>
+              <div class="part-detail" id="st-d1-es"><dl class="passport"><dt>Fija</dt><dd>Quién lo quiere, por qué, y de qué documento aprobado viene.</dd><dt>Lo verifica</dt><dd>El validador de <a href="https://josoroma.github.io/OhMyOrch/docs/OhMyOrch.html" rel="noopener noreferrer">OhMyOrch</a> hace fallar una historia READY que no tiene una línea <code>Source:</code>. La oración misma necesita un lector.</dd><dt>Quita</dt><dd>Un requisito que el modelo inventó, y trabajo que no sirve a ningún propósito de la historia.</dd><dt>Ejemplo</dt><dd>"Como usuario quiero restablecer mi contraseña por correo, para volver a entrar sin llamar a soporte." Así que el agente no construye un restablecimiento por mensaje de texto.</dd></dl></div></li>
             <li><button type="button" class="part" data-pick="criteria" aria-controls="st-d2-es"><span class="part-no">2</span><span class="part-name">Criterios de aceptación</span></button>
-              <div class="part-detail" id="st-d2-es"><dl class="passport"><dt>Fija</dt><dd>Qué significa terminado, como casos que alguien puede observar: un estado, un evento, un resultado.</dd><dt>Lo verifica</dt><dd>El validador hace fallar una historia READY que no tiene ningún escenario con un Given, un When y un Then. En el cambio, <code>openspec validate --strict</code> verifica el formato de cada escenario.</dd><dt>Quita</dt><dd>Que el modelo decida por sí mismo cuándo terminó.</dd><dt>Ejemplo</dt><dd>“Given un enlace de hace dos horas, When el usuario lo abre, Then la página lo rechaza.” El agente no ha terminado antes de que alguien haya visto eso.</dd></dl></div></li>
+              <div class="part-detail" id="st-d2-es"><dl class="passport"><dt>Fija</dt><dd>Qué significa terminado, como casos que alguien puede observar: un estado, un evento, un resultado.</dd><dt>Lo verifica</dt><dd>El validador hace fallar una historia READY que no tiene ningún escenario con un Given, un When y un Then. En el cambio, <code>openspec validate --strict</code> verifica el formato de cada escenario.</dd><dt>Quita</dt><dd>Que el modelo decida por sí mismo cuándo terminó.</dd><dt>Ejemplo</dt><dd>"Given un enlace de hace dos horas, When el usuario lo abre, Then la página lo rechaza." El agente no ha terminado antes de que alguien haya visto eso.</dd></dl></div></li>
             <li><button type="button" class="part" data-pick="deps" aria-controls="st-d3-es"><span class="part-no">3</span><span class="part-name">Dependencias</span></button>
               <div class="part-detail" id="st-d3-es"><dl class="passport"><dt>Fija</dt><dd>El orden de las historias.</dd><dt>Lo verifica</dt><dd><code>delivery next</code>. Una historia con una dependencia que falta o que no está DONE recibe <code>escalate</code>: línea 3 de la <a href="#fig-next-es">Fig. 06</a>.</dd><dt>Quita</dt><dd>Código que se construye sobre algo que todavía no existe.</dd><dt>Ejemplo</dt><dd>La historia espera a la historia que envía correos. Hasta que esa esté DONE, la respuesta es <code>escalate</code>.</dd></dl></div></li>
             <li><button type="button" class="part" data-pick="tasks" aria-controls="st-d4-es"><span class="part-no">4</span><span class="part-name">Tareas</span></button>
-              <div class="part-detail" id="st-d4-es"><dl class="passport"><dt>Fija</dt><dd>Los pasos, cada uno lo bastante pequeño para verificarlo solo.</dd><dt>Lo verifica</dt><dd>El guardián del archivado. Rechaza <code>openspec archive</code> mientras haya una tarea sin marcar.</dd><dt>Quita</dt><dd>Un paso que se salta, y estado que se pierde en una sesión larga. La siguiente sesión lee las casillas, no la conversación.</dd><dt>Ejemplo</dt><dd>“Agregar la tabla de enlaces de restablecimiento. Check: la prueba de la migración. Seen: 4 pasaron.”</dd></dl></div></li>
+              <div class="part-detail" id="st-d4-es"><dl class="passport"><dt>Fija</dt><dd>Los pasos, cada uno lo bastante pequeño para verificarlo solo.</dd><dt>Lo verifica</dt><dd>El guardián del archivado. Rechaza <code>openspec archive</code> mientras haya una tarea sin marcar.</dd><dt>Quita</dt><dd>Un paso que se salta, y estado que se pierde en una sesión larga. La siguiente sesión lee las casillas, no la conversación.</dd><dt>Ejemplo</dt><dd>"Agregar la tabla de enlaces de restablecimiento. Check: la prueba de la migración. Seen: 4 pasaron."</dd></dl></div></li>
             <li><button type="button" class="part" data-pick="questions" aria-controls="st-d5-es"><span class="part-no">5</span><span class="part-name">Preguntas abiertas</span></button>
-              <div class="part-detail" id="st-d5-es"><dl class="passport"><dt>Fija</dt><dd>Lo que nadie ha decidido todavía.</dd><dt>Lo verifica</dt><dd>Ningún código lee esta parte. La regla del plugin es que el comportamiento que falta se vuelve NEEDS CLARIFICATION o BLOCKED, nunca un requisito inventado. Una historia así no está READY, así que la línea 2 de la <a href="#fig-next-es">Fig. 06</a> la detiene.</dd><dt>Quita</dt><dd>Que el modelo elija cómo se comporta el producto sin decirlo.</dd><dt>Ejemplo</dt><dd>“¿Cuánto tiempo sigue siendo válido un enlace de restablecimiento?” Mientras nadie haya respondido, la historia está en NEEDS CLARIFICATION. El agente no elige una hora por su cuenta.</dd></dl></div></li>
+              <div class="part-detail" id="st-d5-es"><dl class="passport"><dt>Fija</dt><dd>Lo que nadie ha decidido todavía.</dd><dt>Lo verifica</dt><dd>Ningún código lee esta parte. La regla del plugin es que el comportamiento que falta se vuelve NEEDS CLARIFICATION o BLOCKED, nunca un requisito inventado. Una historia así no está READY, así que la línea 2 de la <a href="#fig-next-es">Fig. 06</a> la detiene.</dd><dt>Quita</dt><dd>Que el modelo elija cómo se comporta el producto sin decirlo.</dd><dt>Ejemplo</dt><dd>"¿Cuánto tiempo sigue siendo válido un enlace de restablecimiento?" Mientras nadie haya respondido, la historia está en NEEDS CLARIFICATION. El agente no elige una hora por su cuenta.</dd></dl></div></li>
           </ol>
         </div>
       </div>
@@ -2707,22 +2709,22 @@ restablecimiento de más de una hora.
         <h3>Un escenario es una transición, y un conjunto de ellos es una muestra</h3>
         <p>Un escenario se lee como una transición de una máquina de estados: dado un estado, cuando llega un evento, entonces un resultado que alguien puede observar. Por eso un escenario puede convertirse en una prueba.</p>
         <p>Un conjunto de escenarios no es la máquina entera. Nombra algunos estados y algunos eventos. Donde ningún escenario nombra el par, el modelo queda libre. Por eso las excepciones también van en escenarios. Un escenario rechaza un enlace de hace dos horas. Otro acepta un enlace de hace diez minutos, para que nadie tenga que suponer dónde está el límite.</p>
-        <p>Un escenario también puede ser una tarea. El cambio tiene entonces una tarea “Observe the scenario …” por cada escenario, con lo que se vio. Así el guardián del archivado también espera a los escenarios. Una marca sigue siendo una afirmación: vea <a href="#limits-es">Lo que sigue incierto</a>.</p>
+        <p>Un escenario también puede ser una tarea. El cambio tiene entonces una tarea "Observe the scenario …" por cada escenario, con lo que se vio. Así el guardián del archivado también espera a los escenarios. Una marca sigue siendo una afirmación: vea <a href="#limits-es">Lo que sigue incierto</a>.</p>
       </div>
       <div>
         <h3>Quién responde una pregunta abierta</h3>
-        <p>Una historia que dice “None” bajo sus preguntas abiertas no siempre es una historia que una persona decidió. A un agente se le puede pedir que responda él mismo todas las preguntas abiertas y que registre sus razones. Entonces nadie que sea dueño del producto ha confirmado las respuestas. Por eso anote quién respondió cada pregunta, y qué tiene que confirmar todavía una persona.</p>
+        <p>Una historia que dice "None" bajo sus preguntas abiertas no siempre es una historia que una persona decidió. A un agente se le puede pedir que responda él mismo todas las preguntas abiertas y que registre sus razones. Entonces nadie que sea dueño del producto ha confirmado las respuestas. Por eso anote quién respondió cada pregunta, y qué tiene que confirmar todavía una persona.</p>
         <p>Una respuesta así es más débil que la decisión de una persona, y más fuerte que una suposición en el código. Una decisión con un número y una razón se puede encontrar, dudar y cambiar. Una suposición en el código parece un hecho, y sus pruebas pasan.</p>
       </div>
     </div>
 
     <h3>La misma idea, como la describe Robert C. Martin</h3>
-    <p>Robert C. Martin ha descrito esta forma de trabajar en cinco textos cortos. Esta página los dice con sus propias palabras.</p>
+    <p>Robert C. Martin ha descrito esta forma de trabajar:</p>
     <ul class="list">
       <li><strong>Verificaciones en lugar de lectura.</strong> No lee nada del código que escriben sus agentes. Los rodea de pruebas unitarias, pruebas en Gherkin, procedimientos de QA, pruebas de mutación y cobertura de pruebas, y confía en lo que las pasa todas. Esas verificaciones necesitan algo contra qué probar. La historia lo aporta.</li>
       <li><strong>Palabras informales, verificaciones formales.</strong> Llama a la IA un peldaño más de la escalera que llevó del binario a Python. Las palabras ahora pueden ser informales, pero el comportamiento sigue necesitando un enunciado formal que se pueda hacer cumplir, y para eso usa Gherkin. Una historia tiene las dos cosas: una oración para el propósito, y escenarios para el comportamiento.</li>
       <li><strong>Gherkin como máquina de estados.</strong> Lee Given, When y Then como las tres partes de una transición, como arriba. También escribe que las máquinas de estados finitos son Turing completas, y no lo son. El límite que importa en la práctica es el otro: los escenarios son una muestra.</li>
-      <li><strong>Un flujo de trabajo que nunca cambia.</strong> Describe un arnés para un grupo de agentes cuyos pasos, de historias a escenarios a código a código endurecido, forman una sola máquina de estados fija. En OhMyOrch esa máquina es <code>delivery next</code> de la <a href="#fig-next-es">Fig. 06</a>. Lee el estado y las dependencias de una historia.</li>
+      <li><strong>Un flujo de trabajo que nunca cambia.</strong> Describe un arnés para un grupo de agentes cuyos pasos, de historias a escenarios a código a código endurecido, forman una sola máquina de estados fija. En <a href="https://josoroma.github.io/OhMyOrch/docs/OhMyOrch.html" rel="noopener noreferrer">OhMyOrch</a> esa máquina es <code>delivery next</code> de la <a href="#fig-next-es">Fig. 06</a>. Lee el estado y las dependencias de una historia.</li>
       <li><strong>¿Demasiadas restricciones?</strong> Más tarde escribió que los modelos habían mejorado tanto que quizá los restringe demasiado. Una historia fija qué construir y en qué orden, no cómo diseñar el código. Lectura propia de esta página: las tareas son la parte que conviene aflojar primero, porque los escenarios y las preguntas abiertas guardan una intención que ningún modelo puede conocer.</li>
     </ul>
   </section>
@@ -2730,7 +2732,7 @@ restablecimiento de más de una hora.
   <!-- ===================================================================== 10 -->
   <section id="repo-es">
     <h2>La línea en un repositorio</h2>
-    <p class="section-lead">Cómo encajan las partes en un repositorio que usa Claude Code, OpenSpec y OhMyOrch: qué archivo lleva a cuál, quién lo escribe y qué lo protege.</p>
+    <p class="section-lead">Cómo encajan las partes en un repositorio que usa Claude Code, OpenSpec y <a href="https://josoroma.github.io/OhMyOrch/docs/OhMyOrch.html" rel="noopener noreferrer">OhMyOrch</a>: qué archivo lleva a cuál, quién lo escribe y qué lo protege.</p>
 
     <figure class="fig" id="fig-chain-es" data-noun="Parte" data-reveal>
       <div class="fig-head">
@@ -2811,9 +2813,9 @@ restablecimiento de más de una hora.
             <li><button type="button" class="part" data-pick="source" aria-controls="chain-d1-es"><span class="part-no">1</span><span class="part-name">Una decisión</span></button>
               <div class="part-detail" id="chain-d1-es"><dl class="passport"><dt>Qué</dt><dd>Una fuente aprobada, como una decisión del dueño del producto.</dd><dt>Lo escribe</dt><dd>Una persona.</dd><dt>Guardián</dt><dd>Una línea de CLAUDE.md puede decir que un cambio de comportamiento nunca empieza solo en el código. Esa línea es consejo.</dd></dl></div></li>
             <li><button type="button" class="part" data-pick="prd" aria-controls="chain-d2-es"><span class="part-no">2</span><span class="part-name">PRD.md</span></button>
-              <div class="part-detail" id="chain-d2-es"><dl class="passport"><dt>Qué</dt><dd>Lo que el producto debe hacer, y por qué.</dd><dt>Lo escribe</dt><dd><code>/ohmyorch:generate-prd</code>, a partir de la fuente.</dd><dt>Guardián</dt><dd>Un validador de OhMyOrch verifica su forma. Un hook rechaza una versión nueva sin el CODEBASE.md actual.</dd></dl></div></li>
+              <div class="part-detail" id="chain-d2-es"><dl class="passport"><dt>Qué</dt><dd>Lo que el producto debe hacer, y por qué.</dd><dt>Lo escribe</dt><dd><code>/ohmyorch:generate-prd</code>, a partir de la fuente.</dd><dt>Guardián</dt><dd>Un validador de <a href="https://josoroma.github.io/OhMyOrch/docs/OhMyOrch.html" rel="noopener noreferrer">OhMyOrch</a> verifica su forma. Un hook rechaza una versión nueva sin el CODEBASE.md actual.</dd></dl></div></li>
             <li><button type="button" class="part" data-pick="codebase" aria-controls="chain-d3-es"><span class="part-no">3</span><span class="part-name">CODEBASE.md</span></button>
-              <div class="part-detail" id="chain-d3-es"><dl class="passport"><dt>Qué</dt><dd>Lo que el código es hoy. Nunca dice lo que el producto debería hacer.</dd><dt>Lo escribe</dt><dd><code>/ohmyorch:analyze-codebase</code>, solo a partir de lo que el repositorio muestra.</dd><dt>Guardián</dt><dd>Nombra la revisión que describe. PRD.md y SPECS.md registran qué análisis usaron.</dd></dl></div></li>
+              <div class="part-detail" id="chain-d3-es"><dl class="passport"><dt>Qué</dt><dd>Lo que el código es hoy. Nunca dice lo que el producto debería hacer.</dd><dt>Lo escribe</dt><dd><code>/ohmyorch:analyze-codebase</code>, solo a partir de lo que el repositorio muestra.</dd><dt>Guardián</dt><dd>Nombra la revisión que describe. PRD.md y <a href="https://github.com/josoroma/OhMyOrch/blob/main/docs/SPECS-EXAMPLE/SPECS.md" rel="noopener noreferrer">SPECS.md</a> registran qué análisis usaron.</dd></dl></div></li>
             <li><button type="button" class="part" data-pick="specs" aria-controls="chain-d4-es"><span class="part-no">4</span><span class="part-name">SPECS.md</span></button>
               <div class="part-detail" id="chain-d4-es"><dl class="passport"><dt>Qué</dt><dd>El backlog: épicas, historias, escenarios y tareas.</dd><dt>Lo escribe</dt><dd><code>/ohmyorch:ingest-spec PRD.md</code>.</dd><dt>Guardián</dt><dd>Un hook rechaza el estado DONE mientras el cambio de la historia esté activo.</dd></dl></div></li>
             <li><button type="button" class="part" data-pick="change" aria-controls="chain-d5-es"><span class="part-no">5</span><span class="part-name">Cambio OpenSpec</span></button>
@@ -2864,13 +2866,13 @@ restablecimiento de más de una hora.
     <p class="section-lead">Cómo usar Claude Code con OpenSpec para que los archivos y el código decidan lo más posible, y el ánimo de una sesión lo menos posible.</p>
 
     <ol class="steps">
-      <li><strong>Parta de una decisión que tomó una persona.</strong> Escríbala antes de cualquier código. Con OhMyOrch va a <code>PRD.md</code>, y de ahí a <code>SPECS.md</code>.</li>
+      <li><strong>Parta de una decisión que tomó una persona.</strong> Escríbala antes de cualquier código. Con <a href="https://josoroma.github.io/OhMyOrch/docs/OhMyOrch.html" rel="noopener noreferrer">OhMyOrch</a> va a <code>PRD.md</code>, y de ahí a <a href="https://github.com/josoroma/OhMyOrch/blob/main/docs/SPECS-EXAMPLE/SPECS.md" rel="noopener noreferrer"><code>SPECS.md</code></a>.</li>
       <li><strong>Escriba cada historia como escenarios que pueden fallar.</strong> Given, When, Then. Un Then que nadie puede observar es un deseo, no un criterio.</li>
       <li><strong>Haga un cambio por cada historia.</strong> Lo bastante pequeño para un ciclo, y para que una persona lo revise.</li>
       <li><strong>Planee en archivos antes de construir.</strong> Propuesta, delta de la especificación, tareas. Lea el plan mientras es barato cambiarlo. Dele a cada tarea el nombre de su verificación.</li>
       <li><strong>Deje que el código elija el siguiente paso.</strong> <code>delivery next</code> lee los archivos. Una sesión nueva, o una sesión después de una pausa larga, sigue en el mismo lugar.</li>
       <li><strong>Lleve cada regla tan cerca del código como se pueda.</strong> Un formateador, una regla de lint, un tipo, una prueba, un hook, una regla que niega. Deje CLAUDE.md para lo que el código no puede verificar, y manténgalo corto.</li>
-      <li><strong>Pida evidencia, no una afirmación.</strong> Una tarea está hecha cuando su verificación corrió y se vio la salida. “Check: …. Seen: ….”</li>
+      <li><strong>Pida evidencia, no una afirmación.</strong> Una tarea está hecha cuando su verificación corrió y se vio la salida. "Check: …. Seen: …."</li>
       <li><strong>Proteja los dos momentos que importan.</strong> No se archiva mientras haya una tarea abierta. No hay DONE mientras un cambio esté activo.</li>
       <li><strong>Deje que juzgue otro.</strong> Un agente revisor que no puede escribir, y después una persona. Quien escribe un cambio nunca es su único juez.</li>
       <li><strong>Deténgase por una razón, y anótela.</strong> Cuando hace falta una persona, la meta pasa a BLOCKED con la razón. Nunca marque lo que no se hizo.</li>
@@ -2879,18 +2881,18 @@ restablecimiento de más de una hora.
     </ol>
 
     <h3>Lo que dicen quienes construyen Claude Code</h3>
-    <p>De dos conversaciones grabadas de 2026, en palabras de esta página: una entrevista con Boris Cherny, y el Lex Fridman Podcast con Boris Cherny y Katelyn Lesse. Para el podcast, esta página no dice cuál de los dos habló.</p>
+    <p>De dos conversaciones grabadas de 2026, en palabras de esta página: una entrevista con Boris Cherny, y el Lex Fridman Podcast con Boris Cherny y Katelyn Lesse. Esta página no dice quién de ellos dijo qué.</p>
     <div class="table-wrap">
       <table>
-        <caption>Los tiempos son los de las grabaciones</caption>
-        <thead><tr><th scope="col">Lo que se dijo</th><th scope="col">Dónde</th><th scope="col">Qué significa para el método</th></tr></thead>
+        <caption>Lo que dijeron, y lo que esta página toma de eso.</caption>
+        <thead><tr><th scope="col">Lo que se dijo</th><th scope="col">Qué significa para el método</th></tr></thead>
         <tbody>
-          <tr><td>Para los modelos actuales, describa la tarea, las barandas y los criterios de salida. No dicte el paso uno, dos, tres.</td><td>Boris Cherny, entrevista, 15:17</td><td>Un escenario es un criterio de salida. Un hook es una baranda. Ninguno dice cómo escribir el código.</td></tr>
-          <tr><td>Con un modelo nuevo se borró más del 80% del prompt de sistema de Claude Code. El andamiaje se va cuando el modelo ya no lo necesita.</td><td>Entrevista, 3:30, y podcast, 1:08:20</td><td>Revise el arnés con cada modelo. Borre una instrucción que el modelo sigue de todos modos.</td></tr>
-          <tr><td>Rara vez hace falta leer cada línea, siempre que el sistema mantenga los invariantes que usted necesita y usted pueda verificar que funciona.</td><td>Podcast, 1:14:30</td><td>Escriba los invariantes, y hágalos verificables.</td></tr>
-          <tr><td>Cuente los comentarios de revisión que repite, y escriba una regla de lint para cada tipo.</td><td>Podcast, 1:53:49</td><td>El paso 6 de arriba.</td></tr>
-          <tr><td>La experiencia es al menos 80% modelo. El arnés es el resto.</td><td>Podcast, 2:07:02</td><td>Un arnés hace que un buen modelo sea seguro de usar. No hace bueno a uno débil.</td></tr>
-          <tr><td>Ya no planean con Claude, y el modo de planificación lleva mucho tiempo sin usarse.</td><td>Podcast, 24:32 y 1:08:59</td><td>Un contrapunto. Vea la siguiente sección.</td></tr>
+          <tr><td>Para los modelos actuales, describa la tarea, las barandas y los criterios de salida. No dicte el paso uno, dos, tres.</td><td>Un escenario es un criterio de salida. Un hook es una baranda. Ninguno dice cómo escribir el código.</td></tr>
+          <tr><td>Con un modelo nuevo se borró más del 80% del prompt de sistema de Claude Code. El andamiaje se va cuando el modelo ya no lo necesita.</td><td>Revise el arnés con cada modelo. Borre una instrucción que el modelo sigue de todos modos.</td></tr>
+          <tr><td>Rara vez hace falta leer cada línea, siempre que el sistema mantenga los invariantes que usted necesita y usted pueda verificar que funciona.</td><td>Escriba los invariantes, y hágalos verificables.</td></tr>
+          <tr><td>Cuente los comentarios de revisión que repite, y escriba una regla de lint para cada tipo.</td><td>El paso 6 de arriba.</td></tr>
+          <tr><td>La experiencia es al menos 80% modelo. El arnés es el resto.</td><td>Un arnés hace que un buen modelo sea seguro de usar. No hace bueno a uno débil.</td></tr>
+          <tr><td>Ya no planean con Claude, y el modo de planificación lleva mucho tiempo sin usarse.</td><td>Un contrapunto. Vea la siguiente sección.</td></tr>
         </tbody>
       </table>
     </div>
@@ -2907,7 +2909,7 @@ restablecimiento de más de una hora.
         <ul class="list">
           <li><strong>El modelo no es determinista.</strong> Dos ejecuciones de una misma tarea dan código distinto. Las puertas son las mismas. Lo que pasa entre ellas, no.</li>
           <li><strong>Una marca es una afirmación.</strong> El guardián del archivado prueba que todas las casillas estén marcadas, no que el trabajo se haya hecho. Por eso una tarea nombra su verificación, y por eso una persona lee el cambio.</li>
-          <li><strong>Verificar es consejo.</strong> En OpenSpec y en OhMyOrch, verificar es el informe de un modelo. <code>openspec validate --strict</code> es código, y prueba el formato.</li>
+          <li><strong>Verificar es consejo.</strong> En OpenSpec y en <a href="https://josoroma.github.io/OhMyOrch/docs/OhMyOrch.html" rel="noopener noreferrer">OhMyOrch</a>, verificar es el informe de un modelo. <code>openspec validate --strict</code> es código, y prueba el formato.</li>
           <li><strong>Un hook ve aquello para lo que está configurado.</strong> Un guardián para las herramientas Edit y Write no ve un archivo que escribe un comando de shell. La documentación dice que las reglas para Bash no son una frontera de seguridad.</li>
           <li><strong>Las pruebas de quien escribe se pueden amañar.</strong> Un agente que escribe el código y sus pruebas puede hacer que ambos coincidan. Eran Kahana, de Stanford CodeX, hace esta observación, y pregunta quién es responsable.</li>
           <li><strong>Una persona sola tiene menos.</strong> Un repositorio sin remoto no tiene CI en un servidor, ni protección de ramas, ni un segundo revisor humano.</li>
@@ -2916,12 +2918,12 @@ restablecimiento de más de una hora.
       <div class="card">
         <h3>Sobre la evidencia</h3>
         <ul class="list">
-          <li><strong>“Más predecible”, no “determinista”.</strong> El Radar de Thoughtworks movió OpenSpec de Assess en abril de 2026 a Trial en noviembre de 2026, por reportes de resultados más predecibles. Eso es experiencia de equipos. No se encontró ningún estudio controlado.</li>
+          <li><strong>"Más predecible", no "determinista".</strong> El Radar de Thoughtworks movió OpenSpec de Assess en abril de 2026 a Trial en noviembre de 2026, por reportes de resultados más predecibles. Eso es experiencia de equipos. No se encontró ningún estudio controlado.</li>
           <li><strong>Las encuestas vienen de proveedores.</strong> Sonar vende verificación de código, CircleCI vende CI, Faros vende métricas de ingeniería. Sus números son datos de sus clientes o respuestas de las propias personas.</li>
-          <li><strong>Críticos de “primero la especificación”.</strong> Birgitta Böckeler (2025-10-15) y François Zaninotto (2025-11-12) advierten sobre documentos largos que revisar, una falsa sensación de control y un regreso de la cascada. Martin Fowler transmite una duda parecida de Kent Beck (2026-01-08).</li>
+          <li><strong>Críticos de "primero la especificación".</strong> Birgitta Böckeler (2025-10-15) y François Zaninotto (2025-11-12) advierten sobre documentos largos que revisar, una falsa sensación de control y un regreso de la cascada. Martin Fowler transmite una duda parecida de Kent Beck (2026-01-08).</li>
           <li><strong>El contrapunto del propio equipo de Claude Code.</strong> Uno de ellos dice en el podcast que ya no planean con Claude. Esta página lo lee así: habla contra las órdenes paso a paso, no contra los criterios escritos de terminado. Esa lectura es de esta página, no de ellos.</li>
           <li><strong>También se abandonaron fábricas a oscuras.</strong> Dex Horthy cuenta que desechó una después de unos meses, y Simon Willison duda de la confianza y del costo.</li>
-          <li><strong>Sin confirmar:</strong> el día de la charla (2026-10-13 o 2026-10-14), las listas de ejemplos de la diapositiva, y qué cuenta su “39%”.</li>
+          <li><strong>Sin confirmar:</strong> el día de la charla (2026-10-13 o 2026-10-14), las listas de ejemplos de la diapositiva, y qué cuenta su "39%".</li>
         </ul>
       </div>
     </div>
@@ -2941,12 +2943,10 @@ restablecimiento de más de una hora.
       <dt>Cambio (change)</dt><dd>En OpenSpec: una carpeta con la propuesta, el delta de la especificación y las tareas de una pieza de trabajo.</dd>
       <dt>Delta de la especificación (spec delta)</dt><dd>Los requisitos que un cambio agrega, modifica, elimina o renombra. Archivar lo fusiona en la especificación vigente.</dd>
       <dt>Escenario (scenario)</dt><dd>Un caso de un requisito, como Given, When, Then. Su Then se puede observar, así que puede fallar.</dd>
-      <dt>Historia (story)</dt><dd>Una entrada del backlog en <code>SPECS.md</code>, con sus escenarios. Una historia es un cambio.</dd>
+      <dt>Historia (story)</dt><dd>Una entrada del backlog en <a href="https://github.com/josoroma/OhMyOrch/blob/main/docs/SPECS-EXAMPLE/SPECS.md" rel="noopener noreferrer"><code>SPECS.md</code></a>, con sus escenarios. Una historia es un cambio.</dd>
       <dt>Contrapresión (back pressure)</dt><dd>El límite que la verificación le pone a la velocidad: un ciclo solo puede correr tan rápido como se puedan verificar sus resultados.</dd>
     </dl>
   </section>
-
-  <footer class="footer">Los diagramas toman ideas de <a href="https://diagramdesign.dev/" rel="noopener noreferrer">Diagram Design</a> y <a href="https://github.com/tt-a1i/archify" rel="noopener noreferrer">Archify</a> · esta página no carga nada de la red · escrita por un asistente de IA, y todavía no revisada por una persona</footer>
 </div>
 </main>
 
@@ -3121,14 +3121,14 @@ restablecimiento de más de una hora.
       if (nav.play) nav.play.setAttribute("aria-pressed", "false");
       label(say.play);
     }
+    // Play goes round: after the last step it starts again at the first. It stops when the reader
+    // presses Pause or uses another control of the figure, and when the tab is hidden.
     function tick() {
       var at = ids.indexOf(state.current);
-      if (at >= ids.length - 1) { stop(); return; }
-      set(ids[at + 1]);
+      set(ids[at >= ids.length - 1 ? 0 : at + 1]);
       state.timer = setTimeout(tick, Number(fig.getAttribute("data-interval")) || 2800);
     }
     function play() {
-      if (ids.indexOf(state.current) >= ids.length - 1) set(null, true);
       fig.classList.add("is-playing");
       nav.play.setAttribute("aria-pressed", "true");
       label(say.pause);
