@@ -3304,14 +3304,35 @@ restablecimiento de más de una hora.
         var same = at && twin(at, lang);
         if (same) window.scrollTo({ top: window.scrollY + same.getBoundingClientRect().top - top, behavior: "instant" });
         markScrollers();
+        /* The address stops asking for the other language, or a reload would bring it back. */
+        try {
+          var url = new URL(location.href), named = decodeURIComponent(url.hash.slice(1)), other = named && twin(named, lang);
+          url.searchParams.delete("lang");
+          if (other) url.hash = other.id;
+          if (url.href !== location.href) history.replaceState(null, "", url.href);
+        } catch (e) {}
       });
     });
-    show(langs.indexOf(root.lang) > -1 ? root.lang : langs[0]);
-    var id = decodeURIComponent(location.hash.slice(1)), same = id && twin(id, root.lang);
-    if (same && same.id !== id) {
-      history.replaceState(null, "", "#" + same.id);
-      same.scrollIntoView({ behavior: "instant" });
+    /* A link to a part of another language. An id of the first language names the part in any
+       language, so the reader keeps theirs. An id of a later language asks for that language. */
+    function follow() {
+      var id = decodeURIComponent(location.hash.slice(1)), part = id && document.getElementById(id);
+      var block = part && part.closest(".main > [data-lang]");
+      if (!block || block.getAttribute("data-lang") === root.lang) return;
+      var lang = block.getAttribute("data-lang"), same = twin(id, root.lang);
+      if (lang === langs[0] && same) {
+        history.replaceState(null, "", "#" + same.id);
+        part = same;
+      } else {
+        stopAll();
+        show(lang);
+        markScrollers();
+      }
+      part.scrollIntoView({ behavior: "instant" });
     }
+    show(langs.indexOf(root.lang) > -1 ? root.lang : langs[0]);
+    follow();
+    window.addEventListener("hashchange", follow);
   });
 
   /* A diagram that is wider than its frame scrolls sideways, also with the keyboard. */
